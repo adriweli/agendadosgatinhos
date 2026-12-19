@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3D7A80" />
+  <title>Cuidados dos Gatos — Petúnia, Sabrina & Josefino</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            cream: '#F8F6F1',
+            sand: '#EFEAE1',
+            sage: '#5A7D5B',
+            petrol: '#3D7A80',
+            terracotta: '#8C6D62',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F1;
+      color: #2D312E;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar para a lista horizontal de dias */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animação suave para os cards */
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Checkbox customizado grande e fácil de tocar */
+    .task-checkbox:checked + .task-label .check-box {
+      background-color: var(--cat-color, #3D7A80);
+      border-color: var(--cat-color, #3D7A80);
+    }
+    .task-checkbox:checked + .task-label .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .task-checkbox:checked + .task-label .task-text {
+      text-decoration: line-through;
+      color: #8A8E8B;
+    }
+    .check-icon {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.15s ease-in-out;
+    }
+    /* Safe area para celulares com barra inferior */
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior Fixa -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E5DFD3] shadow-sm">
+    <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-petrol/10 flex items-center justify-center text-petrol">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+              <path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-[#2D312E] leading-tight">Cuidados dos Gatos</h1>
+            <p id="header-subtitle" class="text-[11px] text-[#6B706C]">Petúnia · Sabrina · Josefino</p>
+          </div>
+        </div>
+        <button id="btn-open-config" class="p-2 rounded-xl text-[#5F6460] hover:bg-sand active:bg-[#E2DBD0] transition-colors" title="Alterar Data de Início">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de Progresso do Dia -->
+      <div id="header-progress-wrap" class="mt-2.5">
+        <div class="flex items-center justify-between text-[11px] font-medium mb-1">
+          <span id="progress-label" class="text-[#5F6460]">Progresso do Dia 1</span>
+          <span id="progress-percent" class="text-petrol font-semibold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-petrol rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-24">
+
+    <!-- ABA 1: HOJE / CALENDÁRIO -->
+    <section id="tab-calendario" class="fade-in space-y-4">
+
+      <!-- Barra de Controle: Alternar Dia vs 30 Dias + Ir para hoje -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex bg-sand p-1 rounded-xl border border-[#E5DFD3]">
+          <button id="btn-view-day" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#2D312E] shadow-sm transition-all">
+            Dia
+          </button>
+          <button id="btn-view-grid" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#6B706C] transition-all">
+            30 Dias
+          </button>
+        </div>
+
+        <button id="btn-go-today" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-petrol bg-petrol/10 hover:bg-petrol/15 active:bg-petrol/20 transition-colors">
+          Ir para hoje
+        </button>
+      </div>
+
+      <!-- Visualização do Dia -->
+      <div id="view-day-container" class="space-y-4">
+        <!-- Seletor de Dia (Anterior / Data / Próximo) -->
+        <div class="bg-white rounded-2xl p-3 border border-[#E5DFD3] shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <button id="btn-prev-day" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E] disabled:opacity-30 transition-colors" aria-label="Dia anterior">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="text-center flex-1">
+              <div class="flex items-center justify-center gap-1.5">
+                <span id="selected-day-title" class="text-base font-bold text-[#2D312E]">Dia 1</span>
+                <span id="today-badge" class="hidden text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-sage/15 text-sage">Hoje</span>
+              </div>
+              <p id="selected-day-date" class="text-xs text-[#6B706C] font-medium">Sábado, 19/12/2026</p>
+            </div>
+            <button id="btn-next-day" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E] disabled:opacity-30 transition-colors" aria-label="Próximo dia">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <!-- Lista Horizontal de Dias (1 a 30) -->
+          <div id="day-pills-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-[#F0EBE1] pb-0.5">
+            <!-- Gerado via JS -->
+          </div>
+        </div>
+
+        <!-- Cards dos 3 Gatos -->
+        <div id="cats-cards-container" class="space-y-3.5">
+          <!-- Gerado via JS -->
+        </div>
+      </div>
+
+      <!-- Visualização Grade 30 Dias -->
+      <div id="view-grid-container" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-[#2D312E]">Visão Geral (30 Dias)</h2>
+            <div class="flex items-center gap-2 text-[10px] text-[#6B706C]">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sage"></span>100%</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-300"></span>Parcial</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sand border border-[#DDD6C9]"></span>0%</span>
+            </div>
+          </div>
+          <div id="grid-30-days" class="grid grid-cols-5 sm:grid-cols-6 gap-2">
+            <!-- Gerado via JS -->
+          </div>
+          <p class="text-[11px] text-[#6B706C] mt-3 text-center">Toque em qualquer dia para abrir as tarefas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: LISTA DE COMPRAS -->
+    <section id="tab-compras" class="hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-[#2D312E]">Lista de Compras</h2>
+          <p class="text-xs text-[#6B706C]">Toque para marcar o que já comprou</p>
+        </div>
+        <span id="shopping-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-xl bg-petrol/10 text-petrol">0 / 13</span>
+      </div>
+
+      <!-- Seção Petlove -->
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-[#F3F7F7] border-b border-[#E5DFD3] flex items-center justify-between">
+          <h3 class="text-sm font-bold text-petrol flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Petlove
+          </h3>
+          <span class="text-[11px] text-[#6B706C] font-medium">Farmácia & Rações</span>
+        </div>
+        <div id="shopping-petlove" class="divide-y divide-[#F0EBE1]">
+          <!-- Gerado via JS -->
+        </div>
+      </div>
+
+      <!-- Seção Farmácia de Manipulação -->
+      <div class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-[#F4F6F3] border-b border-[#E5DFD3] flex items-center justify-between">
+          <h3 class="text-sm font-bold text-sage flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+            Farmácia de Manipulação Veterinária
+          </h3>
+        </div>
+        <div id="shopping-manipulacao" class="divide-y divide-[#F0EBE1]">
+          <!-- Gerado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ORIENTAÇÕES -->
+    <section id="tab-orientacoes" class="hidden fade-in space-y-3.5">
+      <!-- Contato da Veterinária -->
+      <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-petrol">Médica Veterinária</p>
+          <h2 class="text-sm font-bold text-[#2D312E] mt-0.5">Dra. Liana Ribeiro</h2>
+          <p class="text-xs text-[#6B706C]">CRMV 22272/RS · (49) 99164-6436</p>
+        </div>
+        <a href="tel:49991646436" class="px-3.5 py-2 rounded-xl bg-petrol text-white text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition-all">
+          Ligar
+        </a>
+      </div>
+
+      <!-- Accordion Petúnia -->
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden" open>
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-petrol"></span>
+            <div>
+              <h3 class="text-sm font-bold text-[#2D312E]">Petúnia</h3>
+              <p class="text-[11px] text-[#6B706C]">4,30 kg · 7 anos e 2 meses</p>
+            </div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-1 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            <strong>Ecocardiograma:</strong> Agendar exame e dar <strong>100 mg de gabapentina 3h antes</strong>.
+          </div>
+          <p><strong>Suplementos:</strong> Nuxcell Fel (1 pipeta/24h por 3 dias) → após terminar, Macrogard Pasta (3 cm/24h por 30 dias). Ômega 3 (500 mg) contínuo.</p>
+          <p><strong>Alimentação:</strong> Ração Royal Canin Indoor 7+ (ref.: 58 g/dia se exclusiva seca), fazendo transição gradual da Gastrointestinal por 7–10 dias. Oferecer sachês diariamente divididos em 3–4 pequenas refeições (pode misturar água).</p>
+          <p><strong>Hidratação:</strong> Vários potes de água fresca em locais tranquilos, longe da caixa de areia (considerar fonte).</p>
+          <p><strong>Acompanhamento:</strong> Monitorar peso, vômitos/regurgitação e aceitação alimentar. <strong>Reavaliar função renal e fósforo sérico</strong> após adaptação alimentar.</p>
+        </div>
+      </details>
+
+      <!-- Accordion Sabrina -->
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+            <div>
+              <h3 class="text-sm font-bold text-[#2D312E]">Sabrina</h3>
+              <p class="text-[11px] text-[#6B706C]">6,20 kg · 8 anos e 11 meses</p>
+            </div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-1 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+            <strong>Atenção:</strong> Não permitir jejum ou redução drástica da alimentação. Em caso de hiporexia ou anorexia, entrar em contato imediatamente com a veterinária.
+          </div>
+          <p><strong>Suplementos:</strong> Ômega 3 (500 mg) contínuo + <strong>L-Carnitina (100 mg) até o Dia 60 (<span id="sabrina-day60-date">16/02/2027</span>)</strong>.</p>
+          <p><strong>Alimentação:</strong> Premier Nutrição Clínica Obesidade — <strong>35 g/dia</strong> divididos em 2–3 refeições + <strong>1 sachê/dia</strong> (com água). Transição gradual de 7–10 dias.</p>
+          <p><strong>Proibido:</strong> Não oferecer petiscos ou extras durante o programa de emagrecimento.</p>
+          <p><strong>Pesagem:</strong> Pesar a cada <strong>15 dias</strong> para acompanhar a perda de peso.</p>
+        </div>
+      </details>
+
+      <!-- Accordion Josefino -->
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-sage"></span>
+            <div>
+              <h3 class="text-sm font-bold text-[#2D312E]">Josefino</h3>
+              <p class="text-[11px] text-[#6B706C]">4,90 kg · 1 ano e 3 meses</p>
+            </div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-1 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
+          <p><strong>Medicação:</strong> Gaviz V 5 mg — 1 comprimido a cada <strong>12 horas durante 10 dias</strong> (total de 20 comprimidos; confirmar quantidade de caixas com a vet).</p>
+          <p><strong>Suplementos:</strong> Ômega 3 (500 mg) — 1 dose a cada 24h (uso contínuo).</p>
+        </div>
+      </details>
+
+      <!-- Accordion Todos -->
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#B4A99A]"></span>
+            <div>
+              <h3 class="text-sm font-bold text-[#2D312E]">Todos os Gatos</h3>
+              <p class="text-[11px] text-[#6B706C]">Vermífugo, antipulgas e contínuo</p>
+            </div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-1 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2 leading-relaxed">
+          <p><strong>Helfine Gatos:</strong> ½ comprimido a cada 24h por 3 dias consecutivos (Dias 1, 2 e 3) e repetir ½ comprimido em 15 dias (Dia 16).</p>
+          <p><strong>Revolution Gatos (2,6 a 7,5 kg):</strong> Aplicação tópica no Dia 1 para os três.</p>
+          <p><strong>Ômega 3 (500 mg):</strong> Uso contínuo mesmo após o término do calendário de 30 dias.</p>
+        </div>
+      </details>
+
+      <!-- Botão Resetar -->
+      <div class="pt-4 text-center">
+        <button id="btn-open-reset" class="text-xs font-medium text-[#8C6D62] hover:text-rose-700 underline underline-offset-4 py-2 px-4 rounded-xl transition-colors">
+          Limpar / Resetar marcações
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegação Inferior Fixa (App Mobile) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-[#E5DFD3] pb-safe">
+    <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+      <button data-tab="calendario" class="nav-btn flex flex-col items-center justify-center gap-1 text-petrol font-semibold transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="text-[11px]">Hoje / Calend.</span>
+      </button>
+      <button data-tab="compras" class="nav-btn flex flex-col items-center justify-center gap-1 text-[#7D827E] font-medium transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="text-[11px]">Compras</span>
+      </button>
+      <button data-tab="orientacoes" class="nav-btn flex flex-col items-center justify-center gap-1 text-[#7D827E] font-medium transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span class="text-[11px]">Orientações</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Alterar Data de Início (Dia 1) -->
+  <div id="modal-config" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-xl border border-[#E5DFD3] space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-[#2D312E]">Data de Início (Dia 1)</h3>
+        <button id="btn-close-config" class="p-1.5 rounded-lg text-[#6B706C] hover:bg-sand">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[#6B706C] leading-relaxed">
+        Se os remédios chegarem em outra data, altere abaixo para recalcular automaticamente todos os 30 dias (e o Dia 60 da Sabrina).
+      </p>
+      <input id="input-start-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8D1C5] text-sm font-medium text-[#2D312E] focus:outline-none focus:ring-2 focus:ring-petrol/40" />
+      <div class="flex gap-2 pt-1">
+        <button id="btn-reset-date-default" class="flex-1 py-2.5 rounded-xl bg-sand text-xs font-semibold text-[#434845] hover:bg-[#E4DDD2]">
+          Padrão (19/12/26)
+        </button>
+        <button id="btn-save-date" class="flex-1 py-2.5 rounded-xl bg-petrol text-xs font-semibold text-white hover:opacity-95">
+          Salvar Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmação de Reset -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-xl border border-[#E5DFD3] space-y-3">
+      <h3 class="text-base font-bold text-[#2D312E]">Limpar todas as marcações?</h3>
+      <p class="text-xs text-[#6B706C] leading-relaxed">
+        Isso vai apagar todas as tarefas marcadas nos 30 dias e na lista de compras deste aparelho. Essa ação não pode ser desfeita.
+      </p>
+      <div class="flex gap-2 pt-2">
+        <button id="btn-cancel-reset" class="flex-1 py-2.5 rounded-xl bg-sand text-xs font-semibold text-[#434845] hover:bg-[#E4DDD2]">
+          Cancelar
+        </button>
+        <button id="btn-confirm-reset" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-xs font-semibold text-white hover:bg-rose-700">
+          Sim, limpar tudo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cuidados_gatos_app_v1';
+      const DEFAULT_START_DATE = '2026-12-19';
+      const TOTAL_DAYS = 30;
+
+      // Estado padrão salvo no localStorage
+      const defaultState = {
+        startDate: DEFAULT_START_DATE,
+        selectedDay: 1,
+        tasks: {},     // { "day_1_petunia_nuxcell": true }
+        shopping: {},  // { "petlove_nuxcell": true }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            startDate: parsed.startDate || DEFAULT_START_DATE,
+            selectedDay: Math.min(TOTAL_DAYS, Math.max(1, parseInt(parsed.selectedDay, 10) || 1)),
+            tasks: parsed.tasks && typeof parsed.tasks === 'object' ? parsed.tasks : {},
+            shopping: parsed.shopping && typeof parsed.shopping === 'object' ? parsed.shopping : {},
+          };
+        } catch (e) {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('Não foi possível salvar no localStorage:', e);
+        }
+      }
+
+      let state = loadState();
+      let currentView = 'day'; // 'day' | 'grid'
+
+      // Helpers de data (sem problemas de fuso horário)
+      function parseISODate(isoStr) {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(dateObj, days) {
+        const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function formatBR(dateObj) {
+        const dd = String(dateObj.getDate()).padStart(2, '0');
+        const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const yyyy = dateObj.getFullYear();
+        return `${dd}/${mm}/${yyyy}`;
+      }
+
+      function formatWeekday(dateObj) {
+        const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+        return days[dateObj.getDay()];
+      }
+
+      function getTodayDayNumber() {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const start = parseISODate(state.startDate);
+        const diffMs = today - start;
+        const diffDays = Math.floor(diffMs / 86400000) + 1;
+        return diffDays;
+      }
+
+      // Dados dos gatos
+      const CATS = [
+        {
+          id: 'petunia',
+          name: 'Petúnia',
+          meta: '4,30 kg · 7a 2m',
+          color: '#3D7A80',
+          softBg: '#EFF5F5',
+          getTasks(day) {
+            const list = [];
+            if (day >= 1 && day <= 3) {
+              list.push({ id: 'nuxcell', label: 'Nuxcell Fel (1 pipeta)' });
+            }
+            if (day >= 4 && day <= 30) {
+              list.push({
+                id: 'macrogard',
+                label: 'Macrogard Pasta (3 cm)',
+                badge: day === 30 ? { text: 'Último dia', type: 'warn' } : null
+              });
+            }
+            list.push({ id: 'omega3', label: 'Ômega 3 (500 mg)' });
+            if (day === 1) {
+              list.push({ id: 'helfine_rev', label: 'Helfine (½ cp) + Revolution' });
+            } else if (day === 2 || day === 3) {
+              list.push({ id: 'helfine', label: 'Helfine (½ cp)' });
+            }
+            if (day === 16) {
+              list.push({
+                id: 'helfine_15',
+                label: 'Helfine (½ cp - reforço 15d)',
+                badge: { text: 'Alerta', type: 'alert' }
+              });
+            }
+            if (day >= 1 && day <= 10) {
+              list.push({ id: 'transicao', label: 'Transição Ração Royal Canin Indoor 7+' });
+            }
+            return list;
+          }
+        },
+        {
+          id: 'sabrina',
+          name: 'Sabrina',
+          meta: '6,20 kg · 8a 11m',
+          color: '#8C6D62',
+          softBg: '#F6F2F0',
+          getTasks(day) {
+            const list = [
+              { id: 'omega3', label: 'Ômega 3 (500 mg)' },
+              { id: 'lcarnitina', label: 'L-Carnitina (100 mg)' }
+            ];
+            if (day === 1) {
+              list.push({ id: 'helfine_rev', label: 'Helfine (½ cp) + Revolution' });
+            } else if (day === 2 || day === 3) {
+              list.push({ id: 'helfine', label: 'Helfine (½ cp)' });
+            }
+            if (day === 16) {
+              list.push({
+                id: 'helfine_15',
+                label: 'Helfine (½ cp - reforço 15d)',
+                badge: { text: 'Alerta', type: 'alert' }
+              });
+            }
+            if (day >= 1 && day <= 10) {
+              list.push({ id: 'transicao', label: 'Transição Ração Premier Obesidade' });
+            }
+            if (day === 15 || day === 30) {
+              list.push({
+                id: 'pesar',
+                label: 'PESAR (acompanhamento 15 dias)',
+                badge: { text: 'Pesagem', type: 'alert' }
+              });
+            }
+            return list;
+          }
+        },
+        {
+          id: 'josefino',
+          name: 'Josefino',
+          meta: '4,90 kg · 1a 3m',
+          color: '#5A7D5B',
+          softBg: '#F1F5F1',
+          getTasks(day) {
+            const list = [];
+            if (day >= 1 && day <= 10) {
+              list.push({ id: 'gaviz_manha', label: 'Gaviz V 5 mg (Manhã)' });
+              list.push({ id: 'gaviz_noite', label: 'Gaviz V 5 mg (Noite - 12/12h)' });
+            }
+            list.push({ id: 'omega3', label: 'Ômega 3 (500 mg)' });
+            if (day === 1) {
+              list.push({ id: 'helfine_rev', label: 'Helfine (½ cp) + Revolution' });
+            } else if (day === 2 || day === 3) {
+              list.push({ id: 'helfine', label: 'Helfine (½ cp)' });
+            }
+            if (day === 16) {
+              list.push({
+                id: 'helfine_15',
+                label: 'Helfine (½ cp - reforço 15d)',
+                badge: { text: 'Alerta', type: 'alert' }
+              });
+            }
+            return list;
+          }
+        }
+      ];
+
+      // Dados da Lista de Compras
+      const SHOPPING_PETLOVE = [
+        { id: 'petlove_nuxcell', name: 'Nuxcell Fel (aplicador 2 g)', detail: 'Petúnia — 1 embalagem (3 pipetas)' },
+        { id: 'petlove_macrogard', name: 'Macrogard Pasta (60 g)', detail: 'Petúnia — 1 unidade (iniciar APÓS terminar o Nuxcell)' },
+        {
+          id: 'petlove_gaviz',
+          name: 'Gaviz V 5 mg (10 cp)',
+          detail: 'Josefino — 2 caixas (total 20 cp)',
+          badge: 'Confirmar Vet: receita pede 20 cp mas lista 1 un.'
+        },
+        { id: 'petlove_helfine', name: 'Helfine Gatos (vermífugo)', detail: 'Todos (3 gatos) — 1 caixa (mín. 6 cp)' },
+        { id: 'petlove_revolution', name: 'Revolution Gatos (2,6 a 7,5 kg)', detail: 'Todos (3 gatos) — 3 pipetas' },
+        { id: 'petlove_rc', name: 'Royal Canin Indoor 7+ (400 g)', detail: 'Petúnia — 1 pacote (ou maior)' },
+        { id: 'petlove_premier', name: 'Premier Nutrição Clínica Obesidade (1,5 kg)', detail: 'Sabrina — 1 pacote' },
+        { id: 'petlove_saches', name: 'Sachês completos e balanceados', detail: 'Petúnia e Sabrina — A definir' },
+      ];
+
+      const SHOPPING_MANIPULACAO = [
+        { id: 'manip_omega_petunia', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Petúnia — 60 doses' },
+        { id: 'manip_omega_sabrina', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Sabrina — 60 doses' },
+        { id: 'manip_omega_josefino', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Josefino — 60 doses' },
+        {
+          id: 'manip_lcarnitina',
+          name: 'L-Carnitina (100 mg)',
+          detail: 'Sabrina — 60 doses',
+          badge: 'Confirmar Vet: receita mostra "60 mg" e "60 unidades"'
+        },
+        { id: 'manip_gabapentina', name: 'Gabapentina (100 mg)', detail: 'Petúnia — 1 dose (3h antes do ecocardiograma, se não tiver em casa)' },
+      ];
+
+      function taskKey(day, catId, taskId) {
+        return `d${day}_${catId}_${taskId}`;
+      }
+
+      function getDayStats(day) {
+        let total = 0;
+        let done = 0;
+        CATS.forEach(cat => {
+          const tasks = cat.getTasks(day);
+          total += tasks.length;
+          tasks.forEach(t => {
+            if (state.tasks[taskKey(day, cat.id, t.id)]) done++;
+          });
+        });
+        return { total, done, percent: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function renderProgress() {
+        const stats = getDayStats(state.selectedDay);
+        document.getElementById('progress-label').textContent = `Progresso do Dia ${state.selectedDay} (${stats.done}/${stats.total})`;
+        document.getElementById('progress-percent').textContent = `${stats.percent}%`;
+        document.getElementById('progress-bar').style.width = `${stats.percent}%`;
+      }
+
+      function renderDayHeaderAndStrip() {
+        const day = state.selectedDay;
+        const startObj = parseISODate(state.startDate);
+        const currentObj = addDays(startObj, day - 1);
+        const todayNum = getTodayDayNumber();
+
+        document.getElementById('selected-day-title').textContent = `Dia ${day}`;
+        document.getElementById('selected-day-date').textContent = `${formatWeekday(currentObj)}, ${formatBR(currentObj)}`;
+        document.getElementById('today-badge').classList.toggle('hidden', day !== todayNum);
+        document.getElementById('btn-prev-day').disabled = day <= 1;
+        document.getElementById('btn-next-day').disabled = day >= TOTAL_DAYS;
+
+        // Atualizar data do Dia 60 da Sabrina na aba Orientações
+        const day60Obj = addDays(startObj, 59);
+        document.getElementById('sabrina-day60-date').textContent = formatBR(day60Obj);
+
+        // Strip horizontal de dias
+        const strip = document.getElementById('day-pills-strip');
+        strip.innerHTML = '';
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          const dStats = getDayStats(d);
+          const isSelected = d === day;
+          const isToday = d === todayNum;
+          const btn = document.createElement('button');
+          btn.className = `shrink-0 w-10 h-11 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition-all border ${
+            isSelected
+              ? 'bg-petrol text-white border-petrol shadow-sm'
+              : isToday
+                ? 'bg-sage/10 text-sage border-sage/40'
+                : 'bg-[#FAF8F4] text-[#4A4F4B] border-[#E8E2D7] hover:bg-sand'
+          }`;
+
+          let dotColor = 'bg-transparent';
+          if (dStats.done === dStats.total && dStats.total > 0) {
+            dotColor = isSelected ? 'bg-white' : 'bg-sage';
+          } else if (dStats.done > 0) {
+            dotColor = isSelected ? 'bg-amber-200' : 'bg-amber-400';
+          }
+
+          btn.innerHTML = `<span>${d}</span><span class="w-1.5 h-1.5 rounded-full mt-0.5 ${dotColor}"></span>`;
+          btn.addEventListener('click', () => selectDay(d));
+          strip.appendChild(btn);
+
+          if (isSelected) {
+            requestAnimationFrame(() => {
+              btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+          }
+        }
+      }
+
+      function renderCatsCards() {
+        const container = document.getElementById('cats-cards-container');
+        container.innerHTML = '';
+        const day = state.selectedDay;
+
+        CATS.forEach(cat => {
+          const tasks = cat.getTasks(day);
+          const doneCount = tasks.filter(t => state.tasks[taskKey(day, cat.id, t.id)]).length;
+
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden';
+          card.style.setProperty('--cat-color', cat.color);
+
+          const header = document.createElement('div');
+          header.className = 'px-4 py-3 flex items-center justify-between border-b border-[#F0EBE1]';
+          header.style.backgroundColor = cat.softBg;
+          header.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${cat.color}"></span>
+              <div>
+                <h3 class="text-sm font-bold text-[#2D312E] leading-tight">${cat.name}</h3>
+                <p class="text-[11px] text-[#6B706C]">${cat.meta}</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/80" style="color:${cat.color}">
+              ${doneCount}/${tasks.length}
+            </span>
+          `;
+
+          const listEl = document.createElement('div');
+          listEl.className = 'divide-y divide-[#F3EFE8]';
+
+          tasks.forEach(task => {
+            const k = taskKey(day, cat.id, task.id);
+            const checked = !!state.tasks[k];
+            const row = document.createElement('div');
+
+            let badgeHtml = '';
+            if (task.badge) {
+              const cls = task.badge.type === 'alert'
+                ? 'bg-rose-100 text-rose-800 border-rose-200'
+                : 'bg-amber-100 text-amber-800 border-amber-200';
+              badgeHtml = `<span class="ml-1.5 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${cls}">${task.badge.text}</span>`;
+            }
+
+            row.innerHTML = `
+              <input type="checkbox" id="${k}" class="task-checkbox hidden" ${checked ? 'checked' : ''} />
+              <label for="${k}" class="task-label flex items-center gap-3 px-4 py-3.5 cursor-pointer select-none active:bg-[#FAF8F4] transition-colors">
+                <span class="check-box w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0 transition-colors">
+                  <svg class="check-icon w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="task-text text-[14px] font-medium text-[#2D312E] leading-snug">
+                  ${task.label}${badgeHtml}
+                </span>
+              </label>
+            `;
+
+            row.querySelector('input').addEventListener('change', (e) => {
+              state.tasks[k] = e.target.checked;
+              saveState();
+              renderProgress();
+              renderDayHeaderAndStrip();
+              // Atualiza contador do card sem piscar tudo
+              const newDone = tasks.filter(t => state.tasks[taskKey(day, cat.id, t.id)]).length;
+              header.querySelector('span:last-child').textContent = `${newDone}/${tasks.length}`;
+              if (currentView === 'grid') renderGrid30Days();
+            });
+
+            listEl.appendChild(row);
+          });
+
+          card.appendChild(header);
+          card.appendChild(listEl);
+          container.appendChild(card);
+        });
+      }
+
+      function renderGrid30Days() {
+        const grid = document.getElementById('grid-30-days');
+        grid.innerHTML = '';
+        const startObj = parseISODate(state.startDate);
+        const todayNum = getTodayDayNumber();
+
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          const stats = getDayStats(d);
+          const dateObj = addDays(startObj, d - 1);
+          const ddmm = `${String(dateObj.getDate()).padStart(2, '0')}/${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
+
+          let bg = 'bg-sand/70 border-[#E2DBD0] text-[#434845]';
+          if (stats.done === stats.total && stats.total > 0) {
+            bg = 'bg-sage text-white border-sage';
+          } else if (stats.done > 0) {
+            bg = 'bg-amber-100 text-amber-900 border-amber-300';
+          }
+
+          const hasAlert = d === 15 || d === 16 || d === 30;
+          const btn = document.createElement('button');
+          btn.className = `relative rounded-xl p-2 border flex flex-col items-center justify-center transition-transform active:scale-95 ${bg} ${d === todayNum ? 'ring-2 ring-petrol ring-offset-1' : ''}`;
+          btn.innerHTML = `
+            ${hasAlert ? '<span class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-500"></span>' : ''}
+            <span class="text-xs font-bold">D${d}</span>
+            <span class="text-[10px] opacity-85">${ddmm}</span>
+            <span class="text-[9px] font-semibold mt-0.5 opacity-90">${stats.done}/${stats.total}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectDay(d);
+            setCalendarView('day');
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderShoppingSection(containerId, items, accentColor) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        items.forEach(item => {
+          const checked = !!state.shopping[item.id];
+          const row = document.createElement('div');
+          row.style.setProperty('--cat-color', accentColor);
+          row.innerHTML = `
+            <input type="checkbox" id="shop_${item.id}" class="task-checkbox hidden" ${checked ? 'checked' : ''} />
+            <label for="shop_${item.id}" class="task-label flex items-start gap-3 px-4 py-3.5 cursor-pointer select-none active:bg-[#FAF8F4] transition-colors">
+              <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0 transition-colors">
+                <svg class="check-icon w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <div class="flex-1 min-w-0">
+                <p class="task-text text-sm font-semibold text-[#2D312E] leading-snug">${item.name}</p>
+                <p class="text-xs text-[#6B706C] mt-0.5">${item.detail}</p>
+                ${item.badge ? `<span class="mt-1.5 inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">${item.badge}</span>` : ''}
+              </div>
+            </label>
+          `;
+          row.querySelector('input').addEventListener('change', (e) => {
+            state.shopping[item.id] = e.target.checked;
+            saveState();
+            updateShoppingBadge();
+          });
+          container.appendChild(row);
+        });
+      }
+
+      function updateShoppingBadge() {
+        const all = [...SHOPPING_PETLOVE, ...SHOPPING_MANIPULACAO];
+        const done = all.filter(i => state.shopping[i.id]).length;
+        document.getElementById('shopping-count-badge').textContent = `${done} / ${all.length}`;
+      }
+
+      function selectDay(day) {
+        state.selectedDay = Math.min(TOTAL_DAYS, Math.max(1, day));
+        saveState();
+        renderProgress();
+        renderDayHeaderAndStrip();
+        renderCatsCards();
+      }
+
+      function setCalendarView(view) {
+        currentView = view;
+        const btnDay = document.getElementById('btn-view-day');
+        const btnGrid = document.getElementById('btn-view-grid');
+        const dayWrap = document.getElementById('view-day-container');
+        const gridWrap = document.getElementById('view-grid-container');
+
+        if (view === 'day') {
+          dayWrap.classList.remove('hidden');
+          gridWrap.classList.add('hidden');
+          btnDay.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#2D312E] shadow-sm transition-all';
+          btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#6B706C] transition-all';
+        } else {
+          dayWrap.classList.add('hidden');
+          gridWrap.classList.remove('hidden');
+          btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#2D312E] shadow-sm transition-all';
+          btnDay.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-[#6B706C] transition-all';
+          renderGrid30Days();
+        }
+      }
+
+      function switchTab(tabName) {
+        ['calendario', 'compras', 'orientacoes'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        });
+        document.getElementById('header-progress-wrap').classList.toggle('hidden', tabName !== 'calendario');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('text-petrol', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-[#7D827E]', !active);
+          btn.classList.toggle('font-medium', !active);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      // Eventos de navegação e botões
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => selectDay(state.selectedDay - 1));
+      document.getElementById('btn-next-day').addEventListener('click', () => selectDay(state.selectedDay + 1));
+      document.getElementById('btn-view-day').addEventListener('click', () => setCalendarView('day'));
+      document.getElementById('btn-view-grid').addEventListener('click', () => setCalendarView('grid'));
+
+      document.getElementById('btn-go-today').addEventListener('click', () => {
+        const todayNum = getTodayDayNumber();
+        const clamped = Math.min(TOTAL_DAYS, Math.max(1, todayNum));
+        selectDay(clamped);
+        setCalendarView('day');
+      });
+
+      // Modal Configuração Data
+      const modalConfig = document.getElementById('modal-config');
+      const inputStartDate = document.getElementById('input-start-date');
+
+      document.getElementById('btn-open-config').addEventListener('click', () => {
+        inputStartDate.value = state.startDate;
+        modalConfig.classList.remove('hidden');
+        modalConfig.classList.add('flex');
+      });
+      document.getElementById('btn-close-config').addEventListener('click', () => {
+        modalConfig.classList.add('hidden');
+        modalConfig.classList.remove('flex');
+      });
+      document.getElementById('btn-reset-date-default').addEventListener('click', () => {
+        inputStartDate.value = DEFAULT_START_DATE;
+      });
+      document.getElementById('btn-save-date').addEventListener('click', () => {
+        if (inputStartDate.value) {
+          state.startDate = inputStartDate.value;
+          saveState();
+          renderDayHeaderAndStrip();
+          if (currentView === 'grid') renderGrid30Days();
+        }
+        modalConfig.classList.add('hidden');
+        modalConfig.classList.remove('flex');
+      });
+
+      // Modal Reset
+      const modalReset = document.getElementById('modal-reset');
+      document.getElementById('btn-open-reset').addEventListener('click', () => {
+        modalReset.classList.remove('hidden');
+        modalReset.classList.add('flex');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state.tasks = {};
+        state.shopping = {};
+        saveState();
+        renderProgress();
+        renderDayHeaderAndStrip();
+        renderCatsCards();
+        renderGrid30Days();
+        renderShoppingSection('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
+        renderShoppingSection('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
+        updateShoppingBadge();
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+      });
+
+      // Inicialização
+      renderProgress();
+      renderDayHeaderAndStrip();
+      renderCatsCards();
+      renderShoppingSection('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
+      renderShoppingSection('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
+      updateShoppingBadge();
+    })();
+  </script>
+</body>
+</html>
