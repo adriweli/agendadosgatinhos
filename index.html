@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#3D7A80" />
   <title>Cuidados dos Gatos — Petúnia, Sabrina & Josefino</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,14 +32,11 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .fade-in { animation: fadeIn 0.18s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Checkbox grande para toque no celular */
     .task-checkbox:checked + .task-label .check-box {
       background-color: var(--cat-color, #3D7A80);
       border-color: var(--cat-color, #3D7A80);
@@ -59,18 +54,13 @@
       transform: scale(0.7);
       transition: all 0.15s ease-in-out;
     }
-    /* Toggle switch */
-    .toggle-checkbox:checked { right: 0; border-color: #5A7D5B; }
-    .toggle-checkbox:checked + .toggle-label { background-color: #5A7D5B; }
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast de notificação discreta -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2D312E] text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transition-all"></div>
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden bg-[#2D312E] text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
 
-  <!-- Cabeçalho Fixo -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-[#E5DFD3] shadow-sm">
     <div class="max-w-lg mx-auto px-4 pt-3 pb-2.5">
       <div class="flex items-center justify-between gap-2">
@@ -91,7 +81,6 @@
         </button>
       </div>
 
-      <!-- Barra de Progresso (apenas na aba Hoje) -->
       <div id="header-progress-wrap" class="mt-2.5">
         <div class="flex items-center justify-between text-[11px] font-medium mb-1">
           <span id="progress-label" class="text-[#5F6460]">Progresso de hoje</span>
@@ -104,33 +93,28 @@
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
   <main class="flex-1 max-w-lg w-full mx-auto px-4 pt-4 pb-24">
-
-    <!-- ===================================== -->
-    <!-- ABA 1: HOJE                           -->
-    <!-- ===================================== -->
+    <!-- HOJE -->
     <section id="tab-hoje" class="fade-in space-y-4">
-      <!-- Seletor de Data -->
       <div class="bg-white rounded-2xl p-3 border border-[#E5DFD3] shadow-sm">
         <div class="flex items-center justify-between gap-2">
-          <button id="btn-prev-date" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E] transition-colors" aria-label="Dia anterior">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <button id="btn-prev-date" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E]" aria-label="Dia anterior">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
           </button>
           <div class="text-center flex-1">
             <div class="flex items-center justify-center gap-1.5">
-              <span id="selected-date-title" class="text-base font-bold text-[#2D312E]">21/12/2026</span>
+              <span id="selected-date-title" class="text-base font-bold text-[#2D312E]">--/--/----</span>
               <span id="today-badge" class="hidden text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-sage/15 text-sage">Hoje</span>
             </div>
-            <p id="selected-date-weekday" class="text-xs text-[#6B706C] font-medium">Segunda-feira</p>
+            <p id="selected-date-weekday" class="text-xs text-[#6B706C] font-medium"></p>
           </div>
-          <button id="btn-next-date" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E] transition-colors" aria-label="Próximo dia">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <button id="btn-next-date" class="w-10 h-10 rounded-xl bg-sand hover:bg-[#E4DDD2] flex items-center justify-center text-[#2D312E]" aria-label="Próximo dia">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
           </button>
         </div>
 
         <div class="flex items-center justify-between gap-2 mt-2.5 pt-2.5 border-t border-[#F0EBE1]">
-          <button id="btn-go-today" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-petrol bg-petrol/10 hover:bg-petrol/15 transition-colors">
+          <button id="btn-go-today" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-petrol bg-petrol/10 hover:bg-petrol/15">
             Ir para Hoje
           </button>
           <button id="btn-open-reschedule" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200 active:scale-95 transition-all flex items-center gap-1.5">
@@ -140,10 +124,8 @@
         </div>
       </div>
 
-      <!-- Cards por Gato -->
       <div id="today-cats-container" class="space-y-3.5"></div>
 
-      <!-- Aviso de remédios aguardando chegar -->
       <div id="waiting-summary-card" class="hidden bg-[#FAF8F4] rounded-2xl p-3.5 border border-dashed border-[#CFC7B8]">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -157,14 +139,12 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ABA 2: CALENDÁRIO (30 DIAS)           -->
-    <!-- ===================================== -->
+    <!-- CALENDÁRIO -->
     <section id="tab-calendario" class="hidden fade-in space-y-3.5">
       <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-sm font-bold text-[#2D312E]">Próximos 30 Dias</h2>
+            <h2 class="text-sm font-bold text-[#2D312E]">Janela de 30 Dias</h2>
             <p class="text-[11px] text-[#6B706C]">Toque em qualquer dia para abrir na aba Hoje</p>
           </div>
           <div class="flex flex-wrap justify-end gap-1.5 text-[10px] text-[#6B706C]">
@@ -177,52 +157,43 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ABA 3: AJUSTAR DATAS & BACKUP         -->
-    <!-- ===================================== -->
+    <!-- AJUSTAR -->
     <section id="tab-ajustar" class="hidden fade-in space-y-4">
       <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm">
         <h2 class="text-base font-bold text-[#2D312E]">Ajustar Datas e Início</h2>
         <p class="text-xs text-[#6B706C] mt-0.5 leading-relaxed">
-          Configure cada remédio separadamente. Enquanto estiver como <strong>"Aguardando chegar"</strong>, ele não gera tarefas atrasadas.
+          Configure cada remédio separadamente. Enquanto estiver como <strong>Aguardando</strong>, ele não gera tarefas atrasadas.
         </p>
       </div>
 
-      <!-- Configurações individuais geradas via JS -->
       <div id="adjust-cats-container" class="space-y-4"></div>
 
-      <!-- Backup & Sincronização Manual -->
       <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm space-y-3">
         <div>
           <h3 class="text-sm font-bold text-[#2D312E]">Backup e Sincronização (JSON)</h3>
           <p class="text-[11px] text-[#6B706C] mt-0.5 leading-relaxed">
-            Os dados são salvos automaticamente neste aparelho (<code>localStorage</code>). Para sincronizar entre celular e computador ou guardar uma cópia segura, exporte e importe o arquivo JSON abaixo.
+            Salvo neste aparelho (<code>localStorage</code>). Exporte e importe o JSON para passar entre dispositivos ou guardar no Drive.
           </p>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button id="btn-export-json" class="py-2.5 px-3 rounded-xl bg-petrol text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition-all flex items-center justify-center gap-1.5">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Exportar JSON
           </button>
           <label class="py-2.5 px-3 rounded-xl bg-sand text-[#2D312E] text-xs font-semibold hover:bg-[#E4DDD2] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Importar JSON
             <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
       </div>
 
-      <!-- Reset -->
       <div class="pt-1 pb-2 text-center">
-        <button id="btn-open-reset" class="text-xs font-medium text-[#8C6D62] hover:text-rose-700 underline underline-offset-4 py-2 px-4 rounded-xl transition-colors">
+        <button id="btn-open-reset" class="text-xs font-medium text-[#8C6D62] hover:text-rose-700 underline underline-offset-4 py-2 px-4 rounded-xl">
           Resetar todos os dados
         </button>
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ABA 4: COMPRAS                        -->
-    <!-- ===================================== -->
+    <!-- COMPRAS -->
     <section id="tab-compras" class="hidden fade-in space-y-4">
       <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm flex items-center justify-between">
         <div>
@@ -231,27 +202,21 @@
         </div>
         <span id="shopping-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-xl bg-petrol/10 text-petrol">0 / 13</span>
       </div>
-
-      <!-- Petlove -->
       <div class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-        <div class="px-4 py-3 bg-[#F3F7F7] border-b border-[#E5DFD3] flex items-center justify-between">
+        <div class="px-4 py-3 bg-[#F3F7F7] border-b border-[#E5DFD3]">
           <h3 class="text-sm font-bold text-petrol">Petlove (Farmácia & Rações)</h3>
         </div>
         <div id="shopping-petlove" class="divide-y divide-[#F0EBE1]"></div>
       </div>
-
-      <!-- Manipulação -->
       <div class="bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-        <div class="px-4 py-3 bg-[#F4F6F3] border-b border-[#E5DFD3] flex items-center justify-between">
+        <div class="px-4 py-3 bg-[#F4F6F3] border-b border-[#E5DFD3]">
           <h3 class="text-sm font-bold text-sage">Farmácia de Manipulação Veterinária</h3>
         </div>
         <div id="shopping-manipulacao" class="divide-y divide-[#F0EBE1]"></div>
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- ABA 5: ORIENTAÇÕES                    -->
-    <!-- ===================================== -->
+    <!-- ORIENTAÇÕES -->
     <section id="tab-orientacoes" class="hidden fade-in space-y-3.5">
       <div class="bg-white rounded-2xl p-4 border border-[#E5DFD3] shadow-sm flex items-center justify-between gap-3">
         <div>
@@ -259,162 +224,83 @@
           <h2 class="text-sm font-bold text-[#2D312E] mt-0.5">Dra. Liana Ribeiro</h2>
           <p class="text-xs text-[#6B706C]">CRMV 22272/RS · (49) 99164-6436</p>
         </div>
-        <a href="tel:49991646436" class="px-3.5 py-2 rounded-xl bg-petrol text-white text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition-all">
-          Ligar
-        </a>
+        <a href="tel:49991646436" class="px-3.5 py-2 rounded-xl bg-petrol text-white text-xs font-semibold">Ligar</a>
       </div>
-
       <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden" open>
         <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-petrol"></span>
-            <div>
-              <h3 class="text-sm font-bold text-[#2D312E]">Petúnia</h3>
-              <p class="text-[11px] text-[#6B706C]">Fêmea · SRD · 7a 2m · 4,30 kg</p>
-            </div>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
-          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
-            <strong>Ecocardiograma:</strong> Agendar exame e dar <strong>100 mg de gabapentina 3h antes</strong>.
-          </div>
-          <p><strong>Suplementos:</strong> Nuxcell Fel (1 pipeta/24h por 3 dias) → após terminar, Macrogard Pasta (3 cm/24h por 30 dias). Ômega 3 (500 mg) contínuo.</p>
-          <p><strong>Alimentação:</strong> Ração Royal Canin Indoor 7+ (ref.: 58 g/dia se exclusiva seca), transição gradual da Gastrointestinal por 7–10 dias. Oferecer sachês diariamente em 3–4 pequenas refeições (pode adicionar água).</p>
-          <p><strong>Hidratação:</strong> Vários potes de água fresca em locais tranquilos e afastados da caixa de areia (considerar fonte).</p>
-          <p><strong>Acompanhamento:</strong> Monitorar peso, vômitos/regurgitação e aceitação alimentar. <strong>Reavaliar função renal e fósforo sérico</strong> após adaptação alimentar.</p>
-        </div>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-terracotta"></span>
-            <div>
-              <h3 class="text-sm font-bold text-[#2D312E]">Sabrina</h3>
-              <p class="text-[11px] text-[#6B706C]">Fêmea · SRD · 8a 11m · 6,20 kg</p>
-            </div>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
-          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-            <strong>Importante:</strong> Não permitir jejum ou redução drástica da alimentação. Em caso de hiporexia ou anorexia, entrar em contato com a veterinária.
-          </div>
-          <p><strong>Suplementos:</strong> Ômega 3 (500 mg) contínuo + L-Carnitina (100 mg) por 60 dias.</p>
-          <p><strong>Alimentação:</strong> Premier Nutrição Clínica Obesidade — <strong>35 g/dia</strong> divididos em 2–3 refeições + <strong>1 sachê/dia</strong> (com água). Transição gradual de 7–10 dias.</p>
-          <p><strong>Proibido:</strong> Não oferecer petiscos ou alimentos extras durante o programa de emagrecimento.</p>
-          <p><strong>Pesagem:</strong> Pesar a cada <strong>15 dias</strong> (alertas nos dias 15, 30, 45 e 60).</p>
-        </div>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-sage"></span>
-            <div>
-              <h3 class="text-sm font-bold text-[#2D312E]">Josefino</h3>
-              <p class="text-[11px] text-[#6B706C]">Macho · SRD · 1a 3m · 4,90 kg</p>
-            </div>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2.5 leading-relaxed">
-          <p><strong>Medicação:</strong> Gaviz V 5 mg — 1 comprimido a cada <strong>12 horas</strong> (manhã e noite) durante 10 dias.</p>
-          <p><strong>Suplementos:</strong> Ômega 3 (500 mg) — 1 dose a cada 24h (uso contínuo).</p>
-        </div>
-      </details>
-
-      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
-        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
-          <div class="flex items-center gap-2.5">
-            <span class="w-3 h-3 rounded-full bg-[#B4A99A]"></span>
-            <div>
-              <h3 class="text-sm font-bold text-[#2D312E]">Todos os Gatos</h3>
-              <p class="text-[11px] text-[#6B706C]">Vermífugo, antipulgas e uso contínuo</p>
-            </div>
-          </div>
+          <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-petrol"></span><div><h3 class="text-sm font-bold text-[#2D312E]">Petúnia</h3><p class="text-[11px] text-[#6B706C]">Fêmea · 7a 2m · 4,30 kg</p></div></div>
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2 leading-relaxed">
-          <p><strong>Helfine Gatos:</strong> ½ comprimido a cada 24h por 3 dias consecutivos + reforço de ½ comprimido em 15 dias.</p>
-          <p><strong>Revolution Gatos (2,6–7,5 kg):</strong> Dose única tópica.</p>
-          <p><strong>Ômega 3 (500 mg):</strong> Uso contínuo diário.</p>
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900"><strong>Ecocardiograma:</strong> Agendar e dar <strong>100 mg de gabapentina 3h antes</strong>.</div>
+          <p><strong>Suplementos:</strong> Nuxcell Fel (3d) → Macrogard Pasta (3 cm, 30d). Ômega 3 (500 mg) contínuo.</p>
+          <p><strong>Alimentação:</strong> Royal Canin Indoor 7+ (transição de 7–10d da Gastrointestinal) + sachês com água em 3–4 refeições.</p>
+          <p><strong>Acompanhamento:</strong> Reavaliar função renal e fósforo sérico após adaptação.</p>
+        </div>
+      </details>
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-terracotta"></span><div><h3 class="text-sm font-bold text-[#2D312E]">Sabrina</h3><p class="text-[11px] text-[#6B706C]">Fêmea · 8a 11m · 6,20 kg</p></div></div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2 leading-relaxed">
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900"><strong>Alerta:</strong> Não permitir jejum. Em caso de hiporexia/anorexia, contatar a veterinária.</div>
+          <p><strong>Dieta:</strong> Premier Obesidade (35 g/dia + 1 sachê c/ água; sem petiscos). Transição 7–10d.</p>
+          <p><strong>Suplementos:</strong> Ômega 3 contínuo + L-Carnitina (60d). Pesar a cada 15 dias.</p>
+        </div>
+      </details>
+      <details class="group bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none select-none">
+          <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-sage"></span><div><h3 class="text-sm font-bold text-[#2D312E]">Josefino</h3><p class="text-[11px] text-[#6B706C]">Macho · 1a 3m · 4,90 kg</p></div></div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#6B706C] transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="px-4 pb-4 pt-2 border-t border-[#F0EBE1] text-xs text-[#434845] space-y-2 leading-relaxed">
+          <p><strong>Medicação:</strong> Gaviz V 5 mg (12/12h por 10 dias) + Ômega 3 contínuo.</p>
         </div>
       </details>
     </section>
   </main>
 
-  <!-- Barra de Navegação Inferior Fixa (5 Abas) -->
   <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-[#E5DFD3] pb-safe">
     <div class="max-w-lg mx-auto grid grid-cols-5 h-16">
-      <button data-tab="hoje" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-petrol font-semibold transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span class="text-[10px]">Hoje</span>
-      </button>
-      <button data-tab="calendario" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span class="text-[10px]">Calendário</span>
-      </button>
-      <button data-tab="ajustar" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
-        <span class="text-[10px]">Ajustar</span>
-      </button>
-      <button data-tab="compras" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span class="text-[10px]">Compras</span>
-      </button>
-      <button data-tab="orientacoes" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium transition-colors">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        <span class="text-[10px]">Orient.</span>
-      </button>
+      <button data-tab="hoje" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-petrol font-semibold"><span class="text-[10px]">Hoje</span></button>
+      <button data-tab="calendario" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium"><span class="text-[10px]">Calendário</span></button>
+      <button data-tab="ajustar" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium"><span class="text-[10px]">Ajustar</span></button>
+      <button data-tab="compras" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium"><span class="text-[10px]">Compras</span></button>
+      <button data-tab="orientacoes" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[#7D827E] font-medium"><span class="text-[10px]">Orient.</span></button>
     </div>
   </nav>
 
-  <!-- Modal: Reajustar não marcados do dia -->
-  <div id="modal-reschedule" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 backdrop-blur-[1px] p-0 sm:p-4">
+  <!-- Modal Reajustar -->
+  <div id="modal-reschedule" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-xl border border-[#E5DFD3] space-y-4 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-[#2D312E]">Reajustar não marcados</h3>
           <p id="reschedule-modal-subtitle" class="text-xs text-[#6B706C]">Dia selecionado</p>
         </div>
-        <button id="btn-close-reschedule" class="p-1.5 rounded-lg text-[#6B706C] hover:bg-sand">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <button id="btn-close-reschedule" class="p-1.5 rounded-lg text-[#6B706C] hover:bg-sand">✕</button>
       </div>
-
-      <p class="text-xs text-[#5F6460] leading-relaxed">
-        As doses já marcadas como feitas em dias anteriores serão preservadas. Você pode adiar um item específico ou empurrar todos os pendentes deste dia em <strong>+1 dia</strong>.
-      </p>
-
-      <div id="reschedule-items-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
-
+      <div id="reschedule-items-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
       <div class="flex flex-col gap-2 pt-1">
-        <button id="btn-reschedule-all" class="w-full py-3 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 active:scale-[0.99] transition-all">
+        <button id="btn-reschedule-all" class="w-full py-3 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600">
           Empurrar todos os pendentes (+1 dia)
         </button>
-        <button id="btn-reschedule-done" class="w-full py-2.5 rounded-xl bg-sand text-[#2D312E] text-xs font-semibold hover:bg-[#E4DDD2]">
+        <button id="btn-reschedule-done" class="w-full py-2.5 rounded-xl bg-sand text-[#2D312E] text-xs font-semibold">
           Fechar
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Resetar dados -->
-  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] p-4">
+  <!-- Modal Reset -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-xl border border-[#E5DFD3] space-y-3">
       <h3 class="text-base font-bold text-[#2D312E]">Resetar todos os dados?</h3>
-      <p class="text-xs text-[#6B706C] leading-relaxed">
-        Isso vai apagar todas as marcações, datas personalizadas e a lista de compras deste aparelho. Recomendamos exportar um backup JSON antes.
-      </p>
+      <p class="text-xs text-[#6B706C]">Isso apaga marcações, datas e compras deste aparelho.</p>
       <div class="flex gap-2 pt-2">
-        <button id="btn-cancel-reset" class="flex-1 py-2.5 rounded-xl bg-sand text-xs font-semibold text-[#434845] hover:bg-[#E4DDD2]">
-          Cancelar
-        </button>
-        <button id="btn-confirm-reset" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-xs font-semibold text-white hover:bg-rose-700">
-          Sim, resetar
-        </button>
+        <button id="btn-cancel-reset" class="flex-1 py-2.5 rounded-xl bg-sand text-xs font-semibold">Cancelar</button>
+        <button id="btn-confirm-reset" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-xs font-semibold text-white">Sim, resetar</button>
       </div>
     </div>
   </div>
@@ -424,201 +310,98 @@
       const STORAGE_KEY = 'cuidados_gatos_app_v2';
       const DEFAULT_START = '2026-12-19';
 
-      // Helpers de data local (evita erro de fuso UTC)
-      function todayISO() {
-        const now = new Date();
-        return toISO(now);
+      function toISO(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function todayISO() { return toISO(new Date()); }
+      function parseISO(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
+      function addDaysISO(iso, days) { const d = parseISO(iso); d.setDate(d.getDate() + days); return toISO(d); }
+      function diffDaysISO(a, b) { return Math.round((parseISO(a) - parseISO(b)) / 86400000); }
+      function formatBR(iso) { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
+      function formatDDMM(iso) { const [, m, d] = iso.split('-'); return `${d}/${m}`; }
+      function weekdayBR(iso) {
+        return ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'][parseISO(iso).getDay()];
       }
 
-      function toISO(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      function parseISO(isoStr) {
-        const [y, m, d] = isoStr.split('-').map(Number);
-        return new Date(y, m - 1, d);
-      }
-
-      function addDaysISO(isoStr, days) {
-        const d = parseISO(isoStr);
-        d.setDate(d.getDate() + days);
-        return toISO(d);
-      }
-
-      function diffDaysISO(dateISO, startISO) {
-        return Math.round((parseISO(dateISO) - parseISO(startISO)) / 86400000);
-      }
-
-      function formatBR(isoStr) {
-        const [y, m, d] = isoStr.split('-');
-        return `${d}/${m}/${y}`;
-      }
-
-      function formatDDMM(isoStr) {
-        const [, m, d] = isoStr.split('-');
-        return `${d}/${m}`;
-      }
-
-      function weekdayBR(isoStr) {
-        const days = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-        return days[parseISO(isoStr).getDay()];
-      }
-
-      // Definição completa dos gatos e seus tratamentos
       const CATS = [
         { id: 'petunia', name: 'Petúnia', meta: 'Fêmea · 7a 2m · 4,30 kg', color: '#3D7A80', softBg: '#EFF5F5' },
         { id: 'sabrina', name: 'Sabrina', meta: 'Fêmea · 8a 11m · 6,20 kg', color: '#8C6D62', softBg: '#F6F2F0' },
         { id: 'josefino', name: 'Josefino', meta: 'Macho · 1a 3m · 4,90 kg', color: '#5A7D5B', softBg: '#F1F5F1' },
       ];
 
-      // Cada tratamento tem regras próprias de recorrência e configuração inicial
       const TREATMENTS = [
-        // PETÚNIA
-        {
-          id: 'p_nuxcell', catId: 'petunia', name: 'Nuxcell Fel', detail: '1 pipeta / 24h (3 dias)',
-          type: 'daily_range', duration: 3, defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 'p_macrogard', catId: 'petunia', name: 'Macrogard Pasta', detail: '3 cm / 24h (30 dias)',
-          type: 'daily_range', duration: 30, defaultActive: true, defaultStart: addDaysISO(DEFAULT_START, 3),
-          canLinkNuxcell: true, defaultLinkNuxcell: true
-        },
-        {
-          id: 'p_omega3', catId: 'petunia', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)',
-          type: 'continuous', defaultActive: false, defaultStart: todayISO()
-        },
-        {
-          id: 'p_helfine', catId: 'petunia', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d',
-          type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 'p_revolution', catId: 'petunia', name: 'Revolution Gatos', detail: 'Dose única tópica (2,6–7,5 kg)',
-          type: 'single', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 'p_transicao', catId: 'petunia', name: 'Transição Ração Indoor 7+', detail: 'Royal Canin (10 dias)',
-          type: 'daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START
-        },
-        // SABRINA
-        {
-          id: 's_omega3', catId: 'sabrina', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)',
-          type: 'continuous', defaultActive: false, defaultStart: todayISO()
-        },
-        {
-          id: 's_lcarnitina', catId: 'sabrina', name: 'L-Carnitina (100 mg)', detail: '1 dose / 24h (60 dias)',
-          type: 'daily_range', duration: 60, defaultActive: false, defaultStart: todayISO()
-        },
-        {
-          id: 's_helfine', catId: 'sabrina', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d',
-          type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 's_revolution', catId: 'sabrina', name: 'Revolution Gatos', detail: 'Dose única tópica (2,6–7,5 kg)',
-          type: 'single', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 's_transicao', catId: 'sabrina', name: 'Transição Premier Obesidade', detail: '35 g/dia + 1 sachê (10 dias)',
-          type: 'daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 's_pesagem', catId: 'sabrina', name: 'Pesagem (a cada 15 dias)', detail: 'Dias 15, 30, 45 e 60',
-          type: 'weighing', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        // JOSEFINO
-        {
-          id: 'j_gaviz', catId: 'josefino', name: 'Gaviz V 5 mg', detail: '1 cp manhã + 1 cp noite (10 dias)',
-          type: 'twice_daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 'j_omega3', catId: 'josefino', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)',
-          type: 'continuous', defaultActive: false, defaultStart: todayISO()
-        },
-        {
-          id: 'j_helfine', catId: 'josefino', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d',
-          type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START
-        },
-        {
-          id: 'j_revolution', catId: 'josefino', name: 'Revolution Gatos', detail: 'Dose única tópica (2,6–7,5 kg)',
-          type: 'single', defaultActive: true, defaultStart: DEFAULT_START
-        },
+        { id: 'p_nuxcell', catId: 'petunia', name: 'Nuxcell Fel', detail: '1 pipeta / 24h (3 dias)', type: 'daily_range', duration: 3, defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'p_macrogard', catId: 'petunia', name: 'Macrogard Pasta', detail: '3 cm / 24h (30 dias)', type: 'daily_range', duration: 30, defaultActive: true, defaultStart: addDaysISO(DEFAULT_START, 3), canLinkNuxcell: true, defaultLinkNuxcell: true },
+        { id: 'p_omega3', catId: 'petunia', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)', type: 'continuous', defaultActive: false, defaultStart: todayISO() },
+        { id: 'p_helfine', catId: 'petunia', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d', type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'p_revolution', catId: 'petunia', name: 'Revolution Gatos', detail: 'Dose única tópica', type: 'single', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'p_transicao', catId: 'petunia', name: 'Transição Ração Indoor 7+', detail: 'Royal Canin (10 dias)', type: 'daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 's_omega3', catId: 'sabrina', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)', type: 'continuous', defaultActive: false, defaultStart: todayISO() },
+        { id: 's_lcarnitina', catId: 'sabrina', name: 'L-Carnitina (100 mg)', detail: '1 dose / 24h (60 dias)', type: 'daily_range', duration: 60, defaultActive: false, defaultStart: todayISO() },
+        { id: 's_helfine', catId: 'sabrina', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d', type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 's_revolution', catId: 'sabrina', name: 'Revolution Gatos', detail: 'Dose única tópica', type: 'single', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 's_transicao', catId: 'sabrina', name: 'Transição Premier Obesidade', detail: '35 g/dia + 1 sachê (10 dias)', type: 'daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 's_pesagem', catId: 'sabrina', name: 'Pesagem (a cada 15 dias)', detail: 'Dias 15, 30, 45 e 60', type: 'weighing', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'j_gaviz', catId: 'josefino', name: 'Gaviz V 5 mg', detail: '1 cp manhã + 1 cp noite (10 dias)', type: 'twice_daily_range', duration: 10, defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'j_omega3', catId: 'josefino', name: 'Ômega 3 (500 mg)', detail: '1 dose / 24h (uso contínuo)', type: 'continuous', defaultActive: false, defaultStart: todayISO() },
+        { id: 'j_helfine', catId: 'josefino', name: 'Helfine Gatos', detail: '½ cp / 24h (3d) + reforço +15d', type: 'helfine', defaultActive: true, defaultStart: DEFAULT_START },
+        { id: 'j_revolution', catId: 'josefino', name: 'Revolution Gatos', detail: 'Dose única tópica', type: 'single', defaultActive: true, defaultStart: DEFAULT_START },
       ];
 
-      // Lista de Compras
       const SHOPPING_PETLOVE = [
         { id: 'petlove_nuxcell', name: 'Nuxcell Fel (aplicador 2 g)', detail: 'Petúnia — 1 embalagem (3 pipetas)' },
-        { id: 'petlove_macrogard', name: 'Macrogard Pasta (60 g)', detail: 'Petúnia — 1 unidade (iniciar APÓS Nuxcell)' },
-        { id: 'petlove_gaviz', name: 'Gaviz V 5 mg (10 cp)', detail: 'Josefino — 2 caixas (total 20 cp)', badge: 'Confirmar Vet: receita pede 20 cp mas lista 1 un.' },
-        { id: 'petlove_helfine', name: 'Helfine Gatos (vermífugo)', detail: 'Todos (3 gatos) — 1 caixa (mín. 6 cp)' },
-        { id: 'petlove_revolution', name: 'Revolution Gatos (2,6–7,5 kg)', detail: 'Todos (3 gatos) — 3 pipetas' },
-        { id: 'petlove_rc', name: 'Royal Canin Indoor 7+ (400 g)', detail: 'Petúnia — 1 pacote (ou maior)' },
-        { id: 'petlove_premier', name: 'Premier Nutrição Clínica Obesidade (1,5 kg)', detail: 'Sabrina — 1 pacote' },
-        { id: 'petlove_saches', name: 'Sachês completos e balanceados', detail: 'Petúnia e Sabrina — A definir' },
+        { id: 'petlove_macrogard', name: 'Macrogard Pasta (60 g)', detail: 'Petúnia — 1 unidade' },
+        { id: 'petlove_gaviz', name: 'Gaviz V 5 mg (10 cp)', detail: 'Josefino — 2 caixas (20 cp)', badge: 'Confirmar Vet' },
+        { id: 'petlove_helfine', name: 'Helfine Gatos', detail: 'Todos — 1 caixa (mín. 6 cp)' },
+        { id: 'petlove_revolution', name: 'Revolution Gatos (2,6–7,5 kg)', detail: 'Todos — 3 pipetas' },
+        { id: 'petlove_rc', name: 'Royal Canin Indoor 7+ (400 g)', detail: 'Petúnia — 1 pacote' },
+        { id: 'petlove_premier', name: 'Premier Obesidade (1,5 kg)', detail: 'Sabrina — 1 pacote' },
+        { id: 'petlove_saches', name: 'Sachês completos e balanceados', detail: 'Petúnia e Sabrina' },
       ];
 
       const SHOPPING_MANIPULACAO = [
-        { id: 'manip_omega_petunia', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Petúnia — 60 doses' },
-        { id: 'manip_omega_sabrina', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Sabrina — 60 doses' },
-        { id: 'manip_omega_josefino', name: 'Ômega 3 (500 mg, uso contínuo)', detail: 'Josefino — 60 doses' },
-        { id: 'manip_lcarnitina', name: 'L-Carnitina (100 mg)', detail: 'Sabrina — 60 doses', badge: 'Confirmar Vet: receita mostra "60 mg" e "60 unidades"' },
-        { id: 'manip_gabapentina', name: 'Gabapentina (100 mg)', detail: 'Petúnia — 1 dose (3h antes do ecocardiograma)' },
+        { id: 'manip_omega_petunia', name: 'Ômega 3 (500 mg)', detail: 'Petúnia — 60 doses' },
+        { id: 'manip_omega_sabrina', name: 'Ômega 3 (500 mg)', detail: 'Sabrina — 60 doses' },
+        { id: 'manip_omega_josefino', name: 'Ômega 3 (500 mg)', detail: 'Josefino — 60 doses' },
+        { id: 'manip_lcarnitina', name: 'L-Carnitina (100 mg)', detail: 'Sabrina — 60 doses', badge: 'Confirmar Vet' },
+        { id: 'manip_gabapentina', name: 'Gabapentina (100 mg)', detail: 'Petúnia — 1 dose (ecocardiograma)' },
       ];
 
       function buildDefaultState() {
         const configs = {};
         TREATMENTS.forEach(t => {
-          configs[t.id] = {
-            active: t.defaultActive,
-            startDate: t.defaultStart,
-            linkToNuxcell: t.canLinkNuxcell ? !!t.defaultLinkNuxcell : false
-          };
+          configs[t.id] = { active: t.defaultActive, startDate: t.defaultStart, linkToNuxcell: !!t.defaultLinkNuxcell };
         });
-        return {
-          selectedDate: todayISO(),
-          configs,
-          checks: {},    // { "2026-12-21|p_nuxcell|main": true }
-          shopping: {}   // { "petlove_nuxcell": true }
-        };
+        return { selectedDate: todayISO(), configs, checks: {}, shopping: {} };
       }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return buildDefaultState();
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
           const def = buildDefaultState();
           return {
-            selectedDate: parsed.selectedDate || todayISO(),
-            configs: { ...def.configs, ...(parsed.configs || {}) },
-            checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : {},
-            shopping: parsed.shopping && typeof parsed.shopping === 'object' ? parsed.shopping : {}
+            selectedDate: p.selectedDate || todayISO(),
+            configs: { ...def.configs, ...(p.configs || {}) },
+            checks: p.checks && typeof p.checks === 'object' ? p.checks : {},
+            shopping: p.shopping && typeof p.shopping === 'object' ? p.shopping : {}
           };
-        } catch (e) {
-          return buildDefaultState();
-        }
+        } catch { return buildDefaultState(); }
       }
 
       let state = loadState();
+      let activeTab = 'hoje';
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          console.warn('Erro ao salvar no localStorage', e);
-        }
-      }
-
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.remove('hidden');
-        clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2400);
       }
 
-      // Retorna a data efetiva de início de um tratamento (considerando vínculo do Macrogard ao Nuxcell)
       function getEffectiveStart(t) {
         const cfg = state.configs[t.id];
         if (!cfg || !cfg.active) return null;
@@ -630,658 +413,330 @@
         return cfg.startDate;
       }
 
-      // Gera as tarefas de um tratamento em uma data específica
-      function getTreatmentTasksForDate(t, dateISO) {
-        const cfg = state.configs[t.id];
-        if (!cfg || !cfg.active) return [];
-        const start = getEffectiveStart(t);
-        if (!start) return [];
-
-        const diff = diffDaysISO(dateISO, start); // 0 = Dia 1
-        if (diff < 0) return [];
-
-        const tasks = [];
-        if (t.type === 'daily_range') {
-          if (diff >= 0 && diff < t.duration) {
-            tasks.push({
-              treatmentId: t.id, slot: 'main',
-              label: `${t.name} (${t.detail.split('(')[0].trim()})`,
-              sub: `Dia ${diff + 1} de ${t.duration}`,
-              badge: diff === t.duration - 1 ? { text: 'Último dia', type: 'warn' } : null
-            });
-          }
-        } else if (t.type === 'twice_daily_range') {
-          if (diff >= 0 && diff < t.duration) {
-            tasks.push({
-              treatmentId: t.id, slot: 'am',
-              label: `${t.name} — Manhã`,
-              sub: `Dia ${diff + 1} de ${t.duration} · 1 cp`
-            });
-            tasks.push({
-              treatmentId: t.id, slot: 'pm',
-              label: `${t.name} — Noite (12h depois)`,
-              sub: `Dia ${diff + 1} de ${t.duration} · 1 cp`,
-              badge: diff === t.duration - 1 ? { text: 'Último dia', type: 'warn' } : null
-            });
-          }
-        } else if (t.type === 'continuous') {
-          tasks.push({
-            treatmentId: t.id, slot: 'main',
-            label: `${t.name}`,
-            sub: `1 dose / 24h · Dia ${diff + 1} (contínuo)`
-          });
-        } else if (t.type === 'single') {
-          if (diff === 0) {
-            tasks.push({
-              treatmentId: t.id, slot: 'main',
-              label: `${t.name}`,
-              sub: `Dose única tópica`
-            });
-          }
-        } else if (t.type === 'helfine') {
-          if (diff >= 0 && diff <= 2) {
-            tasks.push({
-              treatmentId: t.id, slot: 'main',
-              label: `${t.name} (½ cp)`,
-              sub: `Dose inicial — Dia ${diff + 1} de 3`
-            });
-          } else if (diff === 15) {
-            tasks.push({
-              treatmentId: t.id, slot: 'booster',
-              label: `${t.name} (½ cp — Reforço 15 dias)`,
-              sub: `Reforço obrigatório`,
-              badge: { text: 'Reforço', type: 'alert' }
-            });
-          }
-        } else if (t.type === 'weighing') {
-          if (diff === 14 || diff === 29 || diff === 44 || diff === 59) {
-            tasks.push({
-              treatmentId: t.id, slot: 'main',
-              label: `PESAR a Sabrina`,
-              sub: `Acompanhamento Dia ${diff + 1}`,
-              badge: { text: 'Pesagem', type: 'alert' }
-            });
-          }
-        }
-        return tasks;
-      }
-
-      function checkKey(dateISO, treatmentId, slot) {
-        return `${dateISO}|${treatmentId}|${slot}`;
-      }
-
-      function getAllTasksForDate(dateISO) {
-        const result = [];
-        TREATMENTS.forEach(t => {
-          const ts = getTreatmentTasksForDate(t, dateISO);
-          ts.forEach(item => result.push({ ...item, catId: t.catId }));
-        });
-        return result;
-      }
-
-      function getDateStats(dateISO) {
-        const all = getAllTasksForDate(dateISO);
-        const total = all.length;
-        let done = 0;
-        all.forEach(item => {
-          if (state.checks[checkKey(dateISO, item.treatmentId, item.slot)]) done++;
-        });
-        return { total, done, percent: total ? Math.round((done / total) * 100) : 0 };
-      }
-
-      // Adia 1 tratamento em +1 dia (se for Macrogard vinculado ao Nuxcell, desvincula para mover só ele)
-      function shiftTreatment(treatmentId, days) {
+      function setTreatmentStart(treatmentId, newStartISO) {
         const t = TREATMENTS.find(x => x.id === treatmentId);
-        if (!t) return;
         const cfg = state.configs[treatmentId];
-        if (!cfg) return;
-        if (t.id === 'p_macrogard' && cfg.linkToNuxcell) {
-          const eff = getEffectiveStart(t) || todayISO();
-          cfg.linkToNuxcell = false;
-          cfg.startDate = addDaysISO(eff, days);
-        } else {
-          cfg.startDate = addDaysISO(cfg.startDate, days);
-        }
+        if (!t || !cfg) return;
+        if (t.id === 'p_macrogard' && cfg.linkToNuxcell) cfg.linkToNuxcell = false;
+        cfg.active = true;
+        cfg.startDate = newStartISO;
         saveState();
       }
 
-      // =====================================
-      // RENDER: ABA HOJE
-      // =====================================
+      function shiftTreatment(treatmentId, days) {
+        const base = getEffectiveStart(TREATMENTS.find(x => x.id === treatmentId)) || state.configs[treatmentId].startDate || todayISO();
+        setTreatmentStart(treatmentId, addDaysISO(base, days));
+      }
+
+      function getTreatmentTasksForDate(t, dateISO) {
+        const start = getEffectiveStart(t);
+        if (!start) return [];
+        const diff = diffDaysISO(dateISO, start);
+        if (diff < 0) return [];
+        if (t.type === 'daily_range' && diff < t.duration) {
+          return [{ treatmentId: t.id, slot: 'main', label: t.name, sub: `Dia ${diff + 1} de ${t.duration}`, badge: diff === t.duration - 1 ? { text: 'Último dia', type: 'warn' } : null }];
+        }
+        if (t.type === 'twice_daily_range' && diff < t.duration) {
+          return [
+            { treatmentId: t.id, slot: 'am', label: `${t.name} — Manhã`, sub: `Dia ${diff + 1} de ${t.duration}` },
+            { treatmentId: t.id, slot: 'pm', label: `${t.name} — Noite`, sub: `Dia ${diff + 1} de ${t.duration}`, badge: diff === t.duration - 1 ? { text: 'Último dia', type: 'warn' } : null }
+          ];
+        }
+        if (t.type === 'continuous') return [{ treatmentId: t.id, slot: 'main', label: t.name, sub: `Dia ${diff + 1} (contínuo)` }];
+        if (t.type === 'single' && diff === 0) return [{ treatmentId: t.id, slot: 'main', label: t.name, sub: 'Dose única' }];
+        if (t.type === 'helfine') {
+          if (diff <= 2) return [{ treatmentId: t.id, slot: 'main', label: `${t.name} (½ cp)`, sub: `Dia ${diff + 1} de 3` }];
+          if (diff === 15) return [{ treatmentId: t.id, slot: 'booster', label: `${t.name} (½ cp — Reforço)`, sub: 'Reforço 15 dias', badge: { text: 'Reforço', type: 'alert' } }];
+        }
+        if (t.type === 'weighing' && [14, 29, 44, 59].includes(diff)) {
+          return [{ treatmentId: t.id, slot: 'main', label: 'PESAR a Sabrina', sub: `Dia ${diff + 1}`, badge: { text: 'Pesagem', type: 'alert' } }];
+        }
+        return [];
+      }
+
+      const checkKey = (dateISO, id, slot) => `${dateISO}|${id}|${slot}`;
+      const getAllTasksForDate = (dateISO) => TREATMENTS.flatMap(t => getTreatmentTasksForDate(t, dateISO).map(x => ({ ...x, catId: t.catId })));
+
+      function getDateStats(dateISO) {
+        const all = getAllTasksForDate(dateISO);
+        const done = all.filter(i => state.checks[checkKey(dateISO, i.treatmentId, i.slot)]).length;
+        return { total: all.length, done, percent: all.length ? Math.round((done / all.length) * 100) : 0 };
+      }
+
       function renderHoje() {
         const dateISO = state.selectedDate;
-        const isToday = dateISO === todayISO();
         document.getElementById('selected-date-title').textContent = formatBR(dateISO);
         document.getElementById('selected-date-weekday').textContent = weekdayBR(dateISO);
-        document.getElementById('today-badge').classList.toggle('hidden', !isToday);
+        document.getElementById('today-badge').classList.toggle('hidden', dateISO !== todayISO());
 
         const stats = getDateStats(dateISO);
         document.getElementById('progress-label').textContent = `Progresso de ${formatDDMM(dateISO)} (${stats.done}/${stats.total})`;
         document.getElementById('progress-percent').textContent = `${stats.percent}%`;
         document.getElementById('progress-bar').style.width = `${stats.percent}%`;
-
-        // Mostra botão "Reajustar não marcados" se houver tarefas pendentes
-        const hasPending = stats.total > 0 && stats.done < stats.total;
-        document.getElementById('btn-open-reschedule').classList.toggle('hidden', !hasPending);
+        document.getElementById('btn-open-reschedule').classList.toggle('hidden', !(stats.total > 0 && stats.done < stats.total));
 
         const container = document.getElementById('today-cats-container');
         container.innerHTML = '';
 
         CATS.forEach(cat => {
-          const catTasks = [];
-          TREATMENTS.filter(t => t.catId === cat.id).forEach(t => {
-            getTreatmentTasksForDate(t, dateISO).forEach(item => catTasks.push(item));
-          });
-
+          const catTasks = TREATMENTS.filter(t => t.catId === cat.id).flatMap(t => getTreatmentTasksForDate(t, dateISO));
+          const doneCount = catTasks.filter(i => state.checks[checkKey(dateISO, i.treatmentId, i.slot)]).length;
           const card = document.createElement('div');
           card.className = 'bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden';
           card.style.setProperty('--cat-color', cat.color);
-
-          const doneCount = catTasks.filter(item => state.checks[checkKey(dateISO, item.treatmentId, item.slot)]).length;
-
-          const header = document.createElement('div');
-          header.className = 'px-4 py-3 flex items-center justify-between border-b border-[#F0EBE1]';
-          header.style.backgroundColor = cat.softBg;
-          header.innerHTML = `
-            <div class="flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${cat.color}"></span>
-              <div>
-                <h3 class="text-sm font-bold text-[#2D312E] leading-tight">${cat.name}</h3>
-                <p class="text-[11px] text-[#6B706C]">${cat.meta}</p>
-              </div>
+          card.innerHTML = `
+            <div class="px-4 py-3 flex items-center justify-between border-b border-[#F0EBE1]" style="background:${cat.softBg}">
+              <div><h3 class="text-sm font-bold text-[#2D312E]">${cat.name}</h3><p class="text-[11px] text-[#6B706C]">${cat.meta}</p></div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/80" style="color:${cat.color}">${doneCount}/${catTasks.length}</span>
             </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/80" style="color:${cat.color}">
-              ${doneCount}/${catTasks.length}
-            </span>
           `;
-          card.appendChild(header);
-
-          if (catTasks.length === 0) {
-            const empty = document.createElement('div');
-            empty.className = 'px-4 py-4 text-xs text-[#7D827E] italic';
-            empty.textContent = 'Nenhuma tarefa agendada para este dia.';
-            card.appendChild(empty);
+          if (!catTasks.length) {
+            card.insertAdjacentHTML('beforeend', '<div class="px-4 py-4 text-xs text-[#7D827E] italic">Nenhuma tarefa agendada para este dia.</div>');
           } else {
             const list = document.createElement('div');
             list.className = 'divide-y divide-[#F3EFE8]';
-
             catTasks.forEach(item => {
               const k = checkKey(dateISO, item.treatmentId, item.slot);
               const checked = !!state.checks[k];
               const row = document.createElement('div');
               row.className = 'flex items-center gap-2 pr-3';
-
-              let badgeHtml = '';
-              if (item.badge) {
-                const cls = item.badge.type === 'alert'
-                  ? 'bg-rose-100 text-rose-800 border-rose-200'
-                  : 'bg-amber-100 text-amber-800 border-amber-200';
-                badgeHtml = `<span class="ml-1.5 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-md border ${cls}">${item.badge.text}</span>`;
-              }
-
               row.innerHTML = `
                 <input type="checkbox" id="${k}" class="task-checkbox hidden" ${checked ? 'checked' : ''} />
                 <label for="${k}" class="task-label flex-1 flex items-center gap-3 pl-4 py-3.5 cursor-pointer select-none min-w-0">
-                  <span class="check-box w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0 transition-colors">
-                    <svg class="check-icon w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span class="check-box w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0">
+                    <svg class="check-icon w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                   </span>
                   <div class="min-w-0 flex-1">
-                    <p class="task-text text-[13.5px] font-semibold text-[#2D312E] leading-snug">${item.label}${badgeHtml}</p>
-                    <p class="text-[11px] text-[#7D827E] mt-0.5">${item.sub}</p>
+                    <p class="task-text text-[13.5px] font-semibold text-[#2D312E]">${item.label}</p>
+                    <p class="text-[11px] text-[#7D827E]">${item.sub}</p>
                   </div>
                 </label>
-                ${!checked ? `
-                  <button data-defer="${item.treatmentId}" class="btn-defer-one shrink-0 px-2 py-1.5 rounded-lg bg-sand/80 hover:bg-amber-100 text-[10px] font-semibold text-[#5F6460] hover:text-amber-900 border border-[#E2DBD0] transition-colors" title="Adiar este remédio em +1 dia">
-                    +1d
-                  </button>
-                ` : ''}
+                ${!checked ? `<button class="btn-defer-one shrink-0 px-2 py-1.5 rounded-lg bg-sand text-[10px] font-semibold text-[#5F6460] border border-[#E2DBD0]">+1d</button>` : ''}
               `;
-
-              row.querySelector('input').addEventListener('change', (e) => {
-                state.checks[k] = e.target.checked;
-                saveState();
-                renderHoje();
-              });
-
-              const deferBtn = row.querySelector('.btn-defer-one');
-              if (deferBtn) {
-                deferBtn.addEventListener('click', () => {
-                  const t = TREATMENTS.find(x => x.id === item.treatmentId);
-                  shiftTreatment(item.treatmentId, 1);
-                  showToast(`${t ? t.name : 'Item'} adiado em +1 dia`);
-                  renderHoje();
-                });
-              }
-
+              row.querySelector('input').addEventListener('change', e => { state.checks[k] = e.target.checked; saveState(); renderHoje(); });
+              const btn = row.querySelector('.btn-defer-one');
+              if (btn) btn.addEventListener('click', () => { shiftTreatment(item.treatmentId, 1); showToast('Adiado em +1 dia'); renderHoje(); });
               list.appendChild(row);
             });
             card.appendChild(list);
           }
-
           container.appendChild(card);
         });
 
-        // Resumo de itens aguardando chegar
         const waiting = TREATMENTS.filter(t => !state.configs[t.id]?.active);
         const wCard = document.getElementById('waiting-summary-card');
-        if (waiting.length > 0) {
-          wCard.classList.remove('hidden');
-          const names = waiting.map(t => {
-            const c = CATS.find(x => x.id === t.catId);
-            return `${t.name} (${c.name})`;
-          });
-          document.getElementById('waiting-summary-text').textContent = names.join(' · ');
-        } else {
-          wCard.classList.add('hidden');
+        wCard.classList.toggle('hidden', !waiting.length);
+        if (waiting.length) {
+          document.getElementById('waiting-summary-text').textContent = waiting.map(t => `${t.name} (${CATS.find(c => c.id === t.catId).name})`).join(' · ');
         }
       }
 
-      // =====================================
-      // RENDER: ABA CALENDÁRIO (30 DIAS)
-      // =====================================
       function renderCalendario() {
         const list = document.getElementById('calendar-list-30');
         list.innerHTML = '';
         const base = todayISO();
-
         for (let i = -2; i < 28; i++) {
           const dISO = addDaysISO(base, i);
           const stats = getDateStats(dISO);
-          const tasks = getAllTasksForDate(dISO);
-          const alerts = [];
-          tasks.forEach(tk => {
-            if (tk.badge && tk.badge.type === 'alert') alerts.push(tk.badge.text);
-          });
-
-          let statusPill = '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sand text-[#6B706C]">Sem tarefas</span>';
-          let rowBorder = 'border-[#EAE4D9] bg-[#FAF8F4]';
-          if (stats.total > 0) {
-            if (stats.done === stats.total) {
-              statusPill = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sage text-white">Completo</span>';
-              rowBorder = 'border-sage/40 bg-[#F3F7F3]';
-            } else if (stats.done > 0) {
-              statusPill = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-200 text-amber-900">Parcial ${stats.done}/${stats.total}</span>`;
-              rowBorder = 'border-amber-300 bg-amber-50/50';
-            } else {
-              statusPill = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-[#D8D1C5] text-[#434845]">Pendente ${stats.done}/${stats.total}</span>`;
-              rowBorder = 'border-[#E5DFD3] bg-white';
-            }
-          }
-
-          const isToday = dISO === base;
           const btn = document.createElement('button');
-          btn.className = `w-full text-left p-3 rounded-xl border ${rowBorder} flex items-center justify-between gap-2 active:scale-[0.99] transition-all ${isToday ? 'ring-2 ring-petrol/40' : ''}`;
+          btn.className = `w-full text-left p-3 rounded-xl border flex items-center justify-between ${dISO === base ? 'ring-2 ring-petrol/40 bg-white border-petrol/40' : 'bg-white border-[#E5DFD3]'}`;
           btn.innerHTML = `
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold text-[#2D312E]">${formatDDMM(dISO)}</span>
-                <span class="text-[11px] text-[#6B706C]">${weekdayBR(dISO).split('-')[0]}</span>
-                ${isToday ? '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-petrol/15 text-petrol">Hoje</span>' : ''}
-              </div>
-              ${alerts.length ? `<p class="text-[10px] font-semibold text-rose-700 mt-0.5">• ${[...new Set(alerts)].join(' · ')}</p>` : ''}
-            </div>
-            <div class="shrink-0">${statusPill}</div>
+            <div><span class="text-xs font-bold">${formatDDMM(dISO)}</span> <span class="text-[11px] text-[#6B706C]">${weekdayBR(dISO).split('-')[0]}</span></div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${stats.total && stats.done === stats.total ? 'bg-sage text-white' : 'bg-sand text-[#434845]'}">${stats.total ? `${stats.done}/${stats.total}` : 'Livre'}</span>
           `;
-          btn.addEventListener('click', () => {
-            state.selectedDate = dISO;
-            saveState();
-            switchTab('hoje');
-          });
+          btn.addEventListener('click', () => { state.selectedDate = dISO; saveState(); switchTab('hoje'); });
           list.appendChild(btn);
         }
       }
 
-      // =====================================
-      // RENDER: ABA AJUSTAR DATAS
-      // =====================================
       function renderAjustar() {
         const container = document.getElementById('adjust-cats-container');
         container.innerHTML = '';
-
         CATS.forEach(cat => {
-          const catTreatments = TREATMENTS.filter(t => t.catId === cat.id);
           const wrap = document.createElement('div');
           wrap.className = 'bg-white rounded-2xl border border-[#E5DFD3] shadow-sm overflow-hidden';
-
-          const header = document.createElement('div');
-          header.className = 'px-4 py-3 border-b border-[#F0EBE1] flex items-center gap-2';
-          header.style.backgroundColor = cat.softBg;
-          header.innerHTML = `
-            <span class="w-3 h-3 rounded-full" style="background-color:${cat.color}"></span>
-            <h3 class="text-sm font-bold text-[#2D312E]">${cat.name}</h3>
-          `;
-          wrap.appendChild(header);
-
+          wrap.innerHTML = `<div class="px-4 py-3 border-b border-[#F0EBE1] font-bold text-sm" style="background:${cat.softBg}">${cat.name}</div>`;
           const body = document.createElement('div');
           body.className = 'divide-y divide-[#F0EBE1]';
-
-          catTreatments.forEach(t => {
+          TREATMENTS.filter(t => t.catId === cat.id).forEach(t => {
             const cfg = state.configs[t.id];
-            const effStart = getEffectiveStart(t);
-            const item = document.createElement('div');
-            item.className = 'p-3.5 space-y-2.5';
-
-            item.innerHTML = `
+            const eff = getEffectiveStart(t);
+            const row = document.createElement('div');
+            row.className = 'p-3.5 space-y-2';
+            row.innerHTML = `
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-sm font-bold text-[#2D312E] leading-tight">${t.name}</p>
-                  <p class="text-[11px] text-[#6B706C]">${t.detail}</p>
-                </div>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer shrink-0">
-                  <span class="text-[10px] font-semibold ${cfg.active ? 'text-sage' : 'text-[#8C6D62]'}">
-                    ${cfg.active ? 'Ativo' : 'Aguardando'}
-                  </span>
-                  <div class="relative inline-block w-10 h-5">
-                    <input type="checkbox" class="toggle-active sr-only peer" ${cfg.active ? 'checked' : ''} />
-                    <div class="w-10 h-5 bg-[#D8D1C5] rounded-full peer peer-checked:bg-sage transition-colors"></div>
-                    <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-5"></div>
-                  </div>
+                <div><p class="text-sm font-bold">${t.name}</p><p class="text-[11px] text-[#6B706C]">${t.detail}</p></div>
+                <label class="inline-flex items-center gap-1.5 text-[10px] font-semibold cursor-pointer">
+                  <span>${cfg.active ? 'Ativo' : 'Aguardando'}</span>
+                  <input type="checkbox" class="toggle-active accent-sage w-4 h-4" ${cfg.active ? 'checked' : ''} />
                 </label>
               </div>
-
               ${cfg.active ? `
-                ${t.canLinkNuxcell ? `
-                  <label class="flex items-center gap-2 text-[11px] text-[#434845] bg-[#FAF8F4] px-2.5 py-1.5 rounded-lg border border-[#EAE4D9] cursor-pointer">
-                    <input type="checkbox" class="link-nuxcell accent-petrol" ${cfg.linkToNuxcell ? 'checked' : ''} />
-                    <span>Iniciar automaticamente após terminar o Nuxcell ${effStart ? `(${formatBR(effStart)})` : ''}</span>
-                  </label>
-                ` : ''}
-                ${!(t.canLinkNuxcell && cfg.linkToNuxcell) ? `
-                  <div class="flex items-center gap-2">
-                    <input type="date" class="input-date flex-1 px-2.5 py-1.5 rounded-xl border border-[#D8D1C5] text-xs font-medium text-[#2D312E] focus:outline-none focus:ring-2 focus:ring-petrol/40" value="${cfg.startDate}" />
-                    <button class="btn-minus1 px-2.5 py-1.5 rounded-xl bg-sand text-xs font-bold text-[#2D312E] hover:bg-[#E4DDD2]">-1d</button>
-                    <button class="btn-plus1 px-2.5 py-1.5 rounded-xl bg-sand text-xs font-bold text-[#2D312E] hover:bg-[#E4DDD2]">+1d</button>
-                    <button class="btn-start-today px-2.5 py-1.5 rounded-xl bg-petrol/10 text-[11px] font-bold text-petrol hover:bg-petrol/20">Hoje</button>
-                  </div>
-                ` : ''}
+                <div class="flex items-center gap-2">
+                  <input type="date" class="input-date flex-1 px-2.5 py-1.5 rounded-xl border border-[#D8D1C5] text-xs" value="${eff || cfg.startDate}" />
+                  <button class="btn-today px-2.5 py-1.5 rounded-xl bg-petrol/10 text-[11px] font-bold text-petrol">Hoje</button>
+                </div>
               ` : `
-                <div class="flex items-center justify-between bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-2">
-                  <span class="text-[11px] text-amber-900 font-medium">Aguardando chegar — não gera atrasos.</span>
-                  <button class="btn-start-now shrink-0 px-2.5 py-1 rounded-lg bg-sage text-white text-[11px] font-bold">
-                    Iniciar hoje
-                  </button>
+                <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                  <span class="text-[11px] text-amber-900">Não gera atrasos.</span>
+                  <button class="btn-start-now px-2.5 py-1 rounded-lg bg-sage text-white text-[11px] font-bold">Iniciar hoje</button>
                 </div>
               `}
             `;
-
-            item.querySelector('.toggle-active').addEventListener('change', (e) => {
-              cfg.active = e.target.checked;
-              if (cfg.active && !cfg.startDate) cfg.startDate = todayISO();
-              saveState();
-              renderAjustar();
-            });
-
-            const linkEl = item.querySelector('.link-nuxcell');
-            if (linkEl) {
-              linkEl.addEventListener('change', (e) => {
-                cfg.linkToNuxcell = e.target.checked;
-                if (!cfg.linkToNuxcell) cfg.startDate = getEffectiveStart(t) || todayISO();
-                saveState();
-                renderAjustar();
-              });
-            }
-
-            const dateEl = item.querySelector('.input-date');
-            if (dateEl) {
-              dateEl.addEventListener('change', (e) => {
-                if (e.target.value) {
-                  cfg.startDate = e.target.value;
-                  saveState();
-                  showToast('Data atualizada');
-                  renderAjustar();
-                }
-              });
-            }
-
-            const minusBtn = item.querySelector('.btn-minus1');
-            if (minusBtn) minusBtn.addEventListener('click', () => { shiftTreatment(t.id, -1); renderAjustar(); });
-
-            const plusBtn = item.querySelector('.btn-plus1');
-            if (plusBtn) plusBtn.addEventListener('click', () => { shiftTreatment(t.id, 1); renderAjustar(); });
-
-            const todayBtn = item.querySelector('.btn-start-today');
-            if (todayBtn) todayBtn.addEventListener('click', () => {
-              cfg.startDate = todayISO();
-              saveState();
-              showToast(`${t.name}: início hoje`);
-              renderAjustar();
-            });
-
-            const startNowBtn = item.querySelector('.btn-start-now');
-            if (startNowBtn) startNowBtn.addEventListener('click', () => {
-              cfg.active = true;
-              cfg.startDate = todayISO();
-              saveState();
-              showToast(`${t.name} iniciado hoje!`);
-              renderAjustar();
-            });
-
-            body.appendChild(item);
+            row.querySelector('.toggle-active').addEventListener('change', e => { cfg.active = e.target.checked; saveState(); renderAjustar(); });
+            const dEl = row.querySelector('.input-date');
+            if (dEl) dEl.addEventListener('change', e => { if (e.target.value) { setTreatmentStart(t.id, e.target.value); showToast('Data atualizada'); renderAjustar(); } });
+            const tBtn = row.querySelector('.btn-today');
+            if (tBtn) tBtn.addEventListener('click', () => { setTreatmentStart(t.id, todayISO()); showToast('Início hoje'); renderAjustar(); });
+            const sBtn = row.querySelector('.btn-start-now');
+            if (sBtn) sBtn.addEventListener('click', () => { setTreatmentStart(t.id, todayISO()); showToast('Iniciado hoje'); renderAjustar(); });
+            body.appendChild(row);
           });
-
           wrap.appendChild(body);
           container.appendChild(wrap);
         });
       }
 
-      // =====================================
-      // RENDER: ABA COMPRAS
-      // =====================================
-      function renderShoppingSection(containerId, items, accentColor) {
-        const container = document.getElementById(containerId);
-        container.innerHTML = '';
+      function renderShopping(id, items, color) {
+        const el = document.getElementById(id);
+        el.innerHTML = '';
         items.forEach(item => {
           const checked = !!state.shopping[item.id];
           const row = document.createElement('div');
-          row.style.setProperty('--cat-color', accentColor);
+          row.style.setProperty('--cat-color', color);
           row.innerHTML = `
             <input type="checkbox" id="shop_${item.id}" class="task-checkbox hidden" ${checked ? 'checked' : ''} />
-            <label for="shop_${item.id}" class="task-label flex items-start gap-3 px-4 py-3.5 cursor-pointer select-none active:bg-[#FAF8F4] transition-colors">
-              <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0 transition-colors">
-                <svg class="check-icon w-4 h-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <label for="shop_${item.id}" class="task-label flex items-start gap-3 px-4 py-3.5 cursor-pointer">
+              <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-[#C8C1B4] flex items-center justify-center shrink-0">
+                <svg class="check-icon w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
               </span>
-              <div class="flex-1 min-w-0">
-                <p class="task-text text-sm font-semibold text-[#2D312E] leading-snug">${item.name}</p>
-                <p class="text-xs text-[#6B706C] mt-0.5">${item.detail}</p>
-                ${item.badge ? `<span class="mt-1.5 inline-block text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-200">${item.badge}</span>` : ''}
-              </div>
+              <div><p class="task-text text-sm font-semibold">${item.name}</p><p class="text-xs text-[#6B706C]">${item.detail}</p></div>
             </label>
           `;
-          row.querySelector('input').addEventListener('change', (e) => {
-            state.shopping[item.id] = e.target.checked;
-            saveState();
-            updateShoppingBadge();
-          });
-          container.appendChild(row);
+          row.querySelector('input').addEventListener('change', e => { state.shopping[item.id] = e.target.checked; saveState(); updateShoppingBadge(); });
+          el.appendChild(row);
         });
       }
 
       function updateShoppingBadge() {
         const all = [...SHOPPING_PETLOVE, ...SHOPPING_MANIPULACAO];
-        const done = all.filter(i => state.shopping[i.id]).length;
-        document.getElementById('shopping-count-badge').textContent = `${done} / ${all.length}`;
+        document.getElementById('shopping-count-badge').textContent = `${all.filter(i => state.shopping[i.id]).length} / ${all.length}`;
       }
 
-      // =====================================
-      // MODAL: REAJUSTAR NÃO MARCADOS
-      // =====================================
       const modalReschedule = document.getElementById('modal-reschedule');
-
       function openRescheduleModal() {
         const dateISO = state.selectedDate;
         document.getElementById('reschedule-modal-subtitle').textContent = `Pendentes em ${formatBR(dateISO)}`;
-        const all = getAllTasksForDate(dateISO);
-        const pending = all.filter(item => !state.checks[checkKey(dateISO, item.treatmentId, item.slot)]);
-
-        // Deduplica por tratamento
-        const seen = new Set();
-        const uniqueTreatments = [];
-        pending.forEach(p => {
-          if (!seen.has(p.treatmentId)) {
-            seen.add(p.treatmentId);
-            const t = TREATMENTS.find(x => x.id === p.treatmentId);
-            const c = CATS.find(x => x.id === p.catId);
-            if (t && c) uniqueTreatments.push({ t, c });
-          }
-        });
-
+        const pendingIds = [...new Set(getAllTasksForDate(dateISO).filter(i => !state.checks[checkKey(dateISO, i.treatmentId, i.slot)]).map(i => i.treatmentId))];
         const list = document.getElementById('reschedule-items-list');
         list.innerHTML = '';
-
-        if (uniqueTreatments.length === 0) {
-          list.innerHTML = '<p class="text-xs text-[#6B706C] text-center py-3">Todos os itens deste dia já foram concluídos ou adiados!</p>';
+        if (!pendingIds.length) {
+          list.innerHTML = '<p class="text-xs text-[#6B706C] text-center py-3">Nada pendente neste dia.</p>';
         } else {
-          uniqueTreatments.forEach(({ t, c }) => {
+          pendingIds.forEach(id => {
+            const t = TREATMENTS.find(x => x.id === id);
+            const c = CATS.find(x => x.id === t.catId);
+            const eff = getEffectiveStart(t);
             const row = document.createElement('div');
             row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4D9]';
             row.innerHTML = `
               <div class="min-w-0">
-                <p class="text-xs font-bold text-[#2D312E] truncate">${t.name}</p>
-                <p class="text-[10px] text-[#6B706C]">${c.name}</p>
+                <p class="text-xs font-bold truncate">${t.name}</p>
+                <p class="text-[10px] text-[#6B706C]">${c.name} · início ${eff ? formatBR(eff) : '-'}</p>
               </div>
-              <button class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#D8D1C5] text-[11px] font-bold text-amber-800 hover:bg-amber-50">
-                Adiar +1 dia
-              </button>
+              <div class="flex gap-1 shrink-0">
+                <button class="btn-today px-2 py-1.5 rounded-lg bg-petrol/10 text-[10px] font-bold text-petrol">Hoje</button>
+                <button class="btn-plus px-2 py-1.5 rounded-lg bg-white border border-[#D8D1C5] text-[10px] font-bold text-amber-800">+1d</button>
+              </div>
             `;
-            row.querySelector('button').addEventListener('click', () => {
-              shiftTreatment(t.id, 1);
-              showToast(`${t.name} adiado em +1 dia`);
-              openRescheduleModal();
-              renderHoje();
-            });
+            row.querySelector('.btn-today').addEventListener('click', () => { setTreatmentStart(id, todayISO()); showToast(`${t.name} movido p/ hoje`); openRescheduleModal(); renderHoje(); });
+            row.querySelector('.btn-plus').addEventListener('click', () => { shiftTreatment(id, 1); showToast(`${t.name} adiado +1d`); openRescheduleModal(); renderHoje(); });
             list.appendChild(row);
           });
         }
-
-        modalReschedule.classList.remove('hidden');
-        modalReschedule.classList.add('flex');
+        modalReschedule.classList.remove('hidden'); modalReschedule.classList.add('flex');
       }
 
       document.getElementById('btn-open-reschedule').addEventListener('click', openRescheduleModal);
-      document.getElementById('btn-close-reschedule').addEventListener('click', () => {
-        modalReschedule.classList.add('hidden'); modalReschedule.classList.remove('flex');
-      });
-      document.getElementById('btn-reschedule-done').addEventListener('click', () => {
-        modalReschedule.classList.add('hidden'); modalReschedule.classList.remove('flex');
-      });
+      document.getElementById('btn-close-reschedule').addEventListener('click', () => { modalReschedule.classList.add('hidden'); modalReschedule.classList.remove('flex'); });
+      document.getElementById('btn-reschedule-done').addEventListener('click', () => { modalReschedule.classList.add('hidden'); modalReschedule.classList.remove('flex'); });
       document.getElementById('btn-reschedule-all').addEventListener('click', () => {
-        const dateISO = state.selectedDate;
-        const pending = getAllTasksForDate(dateISO).filter(item => !state.checks[checkKey(dateISO, item.treatmentId, item.slot)]);
-        const ids = [...new Set(pending.map(p => p.treatmentId))];
+        const ids = [...new Set(getAllTasksForDate(state.selectedDate).filter(i => !state.checks[checkKey(state.selectedDate, i.treatmentId, i.slot)]).map(i => i.treatmentId))];
         ids.forEach(id => shiftTreatment(id, 1));
-        modalReschedule.classList.add('hidden');
-        modalReschedule.classList.remove('flex');
-        showToast(`${ids.length} item(ns) adiado(s) em +1 dia`);
+        modalReschedule.classList.add('hidden'); modalReschedule.classList.remove('flex');
+        showToast(`${ids.length} item(ns) adiado(s) em +1d`);
         renderHoje();
       });
 
-      // =====================================
-      // NAVEGAÇÃO & EVENTOS GERAIS
-      // =====================================
-      function switchTab(tabName) {
-        ['hoje', 'calendario', 'ajustar', 'compras', 'orientacoes'].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
-        });
-        document.getElementById('header-progress-wrap').classList.toggle('hidden', tabName !== 'hoje');
-
+      function switchTab(tab) {
+        activeTab = tab;
+        ['hoje', 'calendario', 'ajustar', 'compras', 'orientacoes'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+        document.getElementById('header-progress-wrap').classList.toggle('hidden', tab !== 'hoje');
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          const active = btn.dataset.tab === tabName;
-          btn.classList.toggle('text-petrol', active);
-          btn.classList.toggle('font-semibold', active);
-          btn.classList.toggle('text-[#7D827E]', !active);
-          btn.classList.toggle('font-medium', !active);
+          const on = btn.dataset.tab === tab;
+          btn.classList.toggle('text-petrol', on); btn.classList.toggle('font-semibold', on);
+          btn.classList.toggle('text-[#7D827E]', !on); btn.classList.toggle('font-medium', !on);
         });
-
-        if (tabName === 'hoje') renderHoje();
-        if (tabName === 'calendario') renderCalendario();
-        if (tabName === 'ajustar') renderAjustar();
+        if (tab === 'hoje') renderHoje();
+        if (tab === 'calendario') renderCalendario();
+        if (tab === 'ajustar') renderAjustar();
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       document.getElementById('btn-header-adjust').addEventListener('click', () => switchTab('ajustar'));
       document.getElementById('btn-waiting-adjust').addEventListener('click', () => switchTab('ajustar'));
+      document.getElementById('btn-prev-date').addEventListener('click', () => { state.selectedDate = addDaysISO(state.selectedDate, -1); saveState(); renderHoje(); });
+      document.getElementById('btn-next-date').addEventListener('click', () => { state.selectedDate = addDaysISO(state.selectedDate, 1); saveState(); renderHoje(); });
+      document.getElementById('btn-go-today').addEventListener('click', () => { state.selectedDate = todayISO(); saveState(); renderHoje(); });
 
-      document.getElementById('btn-prev-date').addEventListener('click', () => {
-        state.selectedDate = addDaysISO(state.selectedDate, -1);
-        saveState();
-        renderHoje();
-      });
-      document.getElementById('btn-next-date').addEventListener('click', () => {
-        state.selectedDate = addDaysISO(state.selectedDate, 1);
-        saveState();
-        renderHoje();
-      });
-      document.getElementById('btn-go-today').addEventListener('click', () => {
-        state.selectedDate = todayISO();
-        saveState();
-        renderHoje();
-      });
-
-      // Exportar JSON
       document.getElementById('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `backup-cuidados-gatos-${todayISO()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Backup JSON exportado!');
+        a.href = url; a.download = `backup-cuidados-gatos-${todayISO()}.json`; a.click();
+        URL.revokeObjectURL(url); showToast('Backup JSON exportado!');
       });
 
-      // Importar JSON
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
+      document.getElementById('input-import-json').addEventListener('change', e => {
         const file = e.target.files?.[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result));
-            if (parsed && parsed.configs && parsed.checks) {
-              state = parsed;
+            const p = JSON.parse(String(reader.result));
+            if (p && p.configs && p.checks) {
+              const def = buildDefaultState();
+              state = { selectedDate: p.selectedDate || todayISO(), configs: { ...def.configs, ...p.configs }, checks: p.checks, shopping: p.shopping || {} };
               saveState();
-              renderAjustar();
-              renderShoppingSection('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
-              renderShoppingSection('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
+              renderHoje(); renderCalendario(); renderAjustar();
+              renderShopping('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
+              renderShopping('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
               updateShoppingBadge();
-              showToast('Backup restaurado com sucesso!');
-            } else {
-              showToast('Arquivo JSON inválido.');
-            }
-          } catch {
-            showToast('Erro ao ler o arquivo JSON.');
-          }
+              showToast('Backup restaurado!');
+            } else showToast('JSON inválido.');
+          } catch { showToast('Erro ao ler JSON.'); }
           e.target.value = '';
         };
         reader.readAsText(file);
       });
 
-      // Modal Reset
       const modalReset = document.getElementById('modal-reset');
-      document.getElementById('btn-open-reset').addEventListener('click', () => {
-        modalReset.classList.remove('hidden'); modalReset.classList.add('flex');
-      });
-      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-        modalReset.classList.add('hidden'); modalReset.classList.remove('flex');
-      });
+      document.getElementById('btn-open-reset').addEventListener('click', () => { modalReset.classList.remove('hidden'); modalReset.classList.add('flex'); });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => { modalReset.classList.add('hidden'); modalReset.classList.remove('flex'); });
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        state = buildDefaultState();
-        saveState();
+        state = buildDefaultState(); saveState();
         modalReset.classList.add('hidden'); modalReset.classList.remove('flex');
-        renderAjustar();
-        renderShoppingSection('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
-        renderShoppingSection('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
+        renderHoje(); renderCalendario(); renderAjustar();
+        renderShopping('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
+        renderShopping('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
         updateShoppingBadge();
-        showToast('Dados resetados para o padrão.');
+        showToast('Dados resetados.');
       });
 
-      // Inicialização
       renderHoje();
-      renderShoppingSection('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
-      renderShoppingSection('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
+      renderShopping('shopping-petlove', SHOPPING_PETLOVE, '#3D7A80');
+      renderShopping('shopping-manipulacao', SHOPPING_MANIPULACAO, '#5A7D5B');
       updateShoppingBadge();
     })();
   </script>
